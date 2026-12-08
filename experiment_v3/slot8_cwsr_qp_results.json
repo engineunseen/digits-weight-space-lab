@@ -1,0 +1,121 @@
+{
+  "generatedAt": "2026-12-07T10:33:33.208Z",
+  "id": "exp_cwsr_qp",
+  "slotOrder": 8,
+  "weightsFile": "experiment_v3/v3_r_cwsr_qp.json",
+  "weightsSha256": "a47abf115aaf2ee7150c6f1b20eb473ce2418aedab251180e82eccff76f32718",
+  "autoTopOodUnits": [
+    {
+      "j": 8,
+      "s": 2.690975768494365
+    },
+    {
+      "j": 17,
+      "s": 2.074029606899876
+    },
+    {
+      "j": 41,
+      "s": 2.00852556120471
+    },
+    {
+      "j": 13,
+      "s": 1.9926205624558726
+    },
+    {
+      "j": 35,
+      "s": 1.9875274170981707
+    },
+    {
+      "j": 61,
+      "s": 1.5759740582899227
+    },
+    {
+      "j": 65,
+      "s": 1.4349969807874259
+    },
+    {
+      "j": 48,
+      "s": 1.3357877032909489
+    },
+    {
+      "j": 31,
+      "s": 1.311979471318935
+    },
+    {
+      "j": 16,
+      "s": 1.1193933905590634
+    }
+  ],
+  "tuning": {
+    "ratio": 0.85,
+    "gammaBase": 0.02,
+    "betaOod": 5,
+    "lambdaOod": 0.3,
+    "lambdaNom": 1,
+    "score": 1.2314560975609754,
+    "cvAcc": 0.6097560975609756,
+    "valAcc": 0.9359999999999999,
+    "replayOodAcc": 0.9957142857142858,
+    "rPrin": 7,
+    "solveTimeMs": 2876.32
+  },
+  "changedWeights": 456,
+  "timeSec": 2.876,
+  "rTrain": {
+    "n": 82,
+    "correct": 79,
+    "accuracy": 0.9634146341463414
+  },
+  "rTest": {
+    "n": 48,
+    "correct": 33,
+    "accuracy": 0.6875,
+    "wilson95": [
+      0.5466692858410841,
+      0.8005431655341219
+    ],
+    "loss": 1.2230062727651532,
+    "flipsFixed": 29,
+    "flipsBroken": 1,
+    "mcnemarP": 5.7741999626159847e-8,
+    "perBlock": {
+      "b1": {
+        "n": 11,
+        "correct": 9,
+        "accuracy": 0.8181818181818182
+      },
+      "b2": {
+        "n": 12,
+        "correct": 8,
+        "accuracy": 0.6666666666666666
+      },
+      "b3": {
+        "n": 12,
+        "correct": 8,
+        "accuracy": 0.6666666666666666
+      },
+      "b4": {
+        "n": 13,
+        "correct": 8,
+        "accuracy": 0.6153846153846154
+      }
+    }
+  },
+  "mnistTest": {
+    "n": 10000,
+    "correct": 9478,
+    "accuracy": 0.9478,
+    "flipsFixed": 91,
+    "flipsBroken": 284
+  },
+  "domainMetrics": {
+    "clean": 0.9478,
+    "narrow": 0.8826,
+    "squashed": 0.8766,
+    "rot45": 0.7109,
+    "thick": 0.8728,
+    "blindOod": 0.856,
+    "noiseOod": 0.977
+  },
+  "wallTimeSec": 147.62
+}

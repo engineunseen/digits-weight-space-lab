@@ -1,0 +1,64 @@
+{
+  "modelId": "cnn-64-11-ref3",
+  "architecture": "16->32->48->96->11",
+  "parameters": 77611,
+  "seed": 42,
+  "bestEpoch": 4,
+  "epochsExecuted": 4,
+  "wallTimeSeconds": 745.13,
+  "weightsSha256": "29ea83ccbd7f0f46820b3e77f9fd77fb0a9413f954f8abce62046f4ab1d9fc2a",
+  "weightsSizeBytes": 415028,
+  "testCleanAccuracy": 0.9671,
+  "testCleanCorrect": 9671,
+  "testCleanLoss": 0.1060110977498952,
+  "history": [
+    {
+      "epoch": 1,
+      "trainLoss": 0.4733,
+      "trainAcc": 0.8512,
+      "valLoss": 0.21,
+      "valAcc": 0.937,
+      "valNarrowAcc": 0.92,
+      "valSquashedAcc": 0.8455,
+      "valRot45Acc": 0.8075,
+      "valThickAcc": 0.875,
+      "valBlindOodAcc": 0.808
+    },
+    {
+      "epoch": 2,
+      "trainLoss": 0.2213,
+      "trainAcc": 0.9314,
+      "valLoss": 0.1588,
+      "valAcc": 0.9505,
+      "valNarrowAcc": 0.944,
+      "valSquashedAcc": 0.8985,
+      "valRot45Acc": 0.8575,
+      "valThickAcc": 0.8815,
+      "valBlindOodAcc": 0.847
+    },
+    {
+      "epoch": 3,
+      "trainLoss": 0.1751,
+      "trainAcc": 0.9458,
+      "valLoss": 0.15,
+      "valAcc": 0.9555,
+      "valNarrowAcc": 0.955,
+      "valSquashedAcc": 0.924,
+      "valRot45Acc": 0.9065,
+      "valThickAcc": 0.886,
+      "valBlindOodAcc": 0.843
+    },
+    {
+      "epoch": 4,
+      "trainLoss": 0.149,
+      "trainAcc": 0.9545,
+      "valLoss": 0.1461,
+      "valAcc": 0.9545,
+      "valNarrowAcc": 0.953,
+      "valSquashedAcc": 0.9235,
+      "valRot45Acc": 0.9125,
+      "valThickAcc": 0.888,
+      "valBlindOodAcc": 0.864
+    }
+  ]
+}

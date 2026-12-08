@@ -1,0 +1,42 @@
+{
+  "modelId": "cnn-64-11",
+  "seed": 42,
+  "bestEpoch": 4,
+  "epochsExecuted": 4,
+  "wallTimeSeconds": 320.22,
+  "weightsSha256": "ff90895e72bdf80fd6f6a2d5e1134c9af56194883b5f4dc66cfafdf1d81cf596",
+  "weightsSizeBytes": 188269,
+  "testCleanAccuracy": 0.9851,
+  "testCleanCorrect": 9851,
+  "testCleanLoss": 0.047349344786760554,
+  "history": [
+    {
+      "epoch": 1,
+      "trainLoss": 0.2253,
+      "trainAcc": 0.9283,
+      "valLoss": 0.0818,
+      "valAcc": 0.9738
+    },
+    {
+      "epoch": 2,
+      "trainLoss": 0.0727,
+      "trainAcc": 0.9777,
+      "valLoss": 0.0669,
+      "valAcc": 0.9772
+    },
+    {
+      "epoch": 3,
+      "trainLoss": 0.052,
+      "trainAcc": 0.9838,
+      "valLoss": 0.0625,
+      "valAcc": 0.9806
+    },
+    {
+      "epoch": 4,
+      "trainLoss": 0.039,
+      "trainAcc": 0.9878,
+      "valLoss": 0.0534,
+      "valAcc": 0.9818
+    }
+  ]
+}
