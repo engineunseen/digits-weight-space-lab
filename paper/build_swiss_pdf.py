@@ -313,21 +313,7 @@ HTML = f"""<!doctype html>
       <img src="{img_data_uri('stand_after_int4.png')}" alt="Slot 4+ after zero-SGD repair" style="border:1px solid #05080f;" />
     </div>
   </div>
-  <div class="fig-cap"><strong>FIG. 04.</strong> Live client-side Float32 demonstration on <span class="mono">UNSEEN ENGINE · WEIGHT-SPACE LAB v4.1.0</span>. Drawing a single postal-index digit “5” with dashed guide lines causes Base CNN (A) to reject it as <span class="mono">Out of range</span> (89.5%, logit 9.12), while zero-SGD Slot 4+ (B, 117 edited weights) classifies the identical 64×64 tensor as digit <strong>5</strong> (96.3%, logit 17.72) with live <span class="mono">Conv1</span> feature maps rendered below.</div>
-</div>
-
-<div class="fig-block">
-  <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-    <div>
-      <div style="font-family:Consolas,monospace;font-size:7.6pt;font-weight:700;background:#05080f;color:#fff;padding:3px 6px;">(A) WEIGHTS INSPECTOR · W_head SYNAPSE DIFFS &amp; CONV1 FILTERS</div>
-      <img src="{img_data_uri('stand_weights.png')}" alt="Weights Inspector" style="border:1px solid #05080f;" />
-    </div>
-    <div>
-      <div style="font-family:Consolas,monospace;font-size:7.6pt;font-weight:700;background:#05080f;color:#fff;padding:3px 6px;">(B) LIVE BENCHMARKS TAB · 7-MODEL PROGRESSION HISTOGRAM</div>
-      <img src="{img_data_uri('stand_benchmarks.jpg')}" alt="Benchmarks Histogram" style="border:1px solid #05080f;" />
-    </div>
-  </div>
-  <div class="fig-cap"><strong>FIG. 05.</strong> Glass-box audit views inside <span class="mono">WEIGHT-SPACE LAB v4.1.0</span>: (A) synapse-level diff inspector highlighting modified <i>W</i><sub>head</sub> coordinates (<span class="mono">c0-h12, c0-h16, c0-h17</span>) in red alongside all 16 learned 3×3 <span class="mono">Conv1</span> edge filters; (B) interactive benchmark progression comparing <i>R</i><sub>test</sub>, MNIST 10k, and Blind OOD across all frozen slots.</div>
+  <div class="fig-cap"><strong>FIG. 06.</strong> Live client-side Float32 demonstration on <span class="mono">digits.unseenengine.tech</span> (<span class="mono">WEIGHT-SPACE LAB v4.1.0</span>). Drawing a postal-index digit “5” with dashed guide lines causes Base CNN (A) to reject it as <span class="mono">Out of range</span> (89.5%, logit 9.12), while zero-SGD Slot 4+ (B, 117 edited weights) classifies the identical 64×64 tensor as digit <strong>5</strong> (96.3%, logit 17.72) with live <span class="mono">Conv1</span> feature maps rendered below.</div>
 </div>
 
 <h2><span class="sec-num">04</span>Experimental Protocol and Four Anti-Leakage Barriers</h2>
@@ -455,8 +441,18 @@ HTML = f"""<!doctype html>
 </div>
 
 <div class="fig-block">
+  <img src="{img_data_uri('fig4_domain_histogram.png')}" alt="Figure 4" />
+  <div class="fig-cap"><strong>FIG. 04.</strong> Multi-domain baseline hardening and complete 8-slot benchmark progression extracted directly from <span class="mono">results.json</span> and <span class="mono">slot8_cwsr_qp_results.json</span>: (A) Base CNN (v3) improves Rot ±45° from 36.0% → 92.2% and Blind OOD from 16.3% → 88.8% over Naive Control (v2) prior to Repair Set <i>R</i>; (B) grouped progression across all eight verified slots showing Slot 8 CWSR-QP matching Slot 4+ on <i>R</i><sub>test</sub> (68.8%) while retaining 85.6% Blind OOD.</div>
+</div>
+
+<div class="fig-block">
   <img src="{img_data_uri('fig3_blocks_decomposition.png')}" alt="Figure 3" />
   <div class="fig-cap"><strong>FIG. 03.</strong> Per-block trajectories across Slots 1–8 and exact structural decomposition of the 10.4% → 83.3% recovery gap. Slot 8 CWSR-QP raises faint-dash <span class="mono">b2</span> to 66.7%, while 80% of Full SGD’s net recovery (+58.3 pp) lies strictly within linear head <i>W</i><sub>head</sub> at 0 SGD.</div>
+</div>
+
+<div class="fig-block">
+  <img src="{img_data_uri('fig5_mechanistic_weights.png')}" alt="Figure 5" />
+  <div class="fig-cap"><strong>FIG. 05.</strong> Glass-box mechanistic weight audit decoded directly from frozen Float32 checkpoints: (A) all 16 frozen 3×3 <span class="mono">Conv1</span> stroke/edge filters with biases; (B) sparse Human–LLM surgery map Δ<i>W</i><sub>head</sub> (Slot 4+, 117 synapses); (C) deterministic Asymmetric CWSR-QP map Δ<i>W</i><sub>head</sub> (Slot 8, 456 null-space synapses) with red dotted markers indicating Γ<sub>OOD</sub>-protected Class-10 detectors.</div>
 </div>
 
 <h2><span class="sec-num">07</span>Discussion: Certification, Limitations, and Physical AI Roadmap</h2>
@@ -469,7 +465,7 @@ HTML = f"""<!doctype html>
 </ol>
 
 <h2><span class="sec-num">08</span>Reproducibility and Cryptographic SHA-256 Registry</h2>
-<p>All eight checkpoints, official MNIST archives, <span class="mono">data/repair_set_R.json</span>, training/evaluation scripts (<span class="mono">train_v3/</span>, <span class="mono">experiment_v3/run_slot8_cwsr_qp.ts</span>), and the standalone zero-API-key browser Float32 verification stand are archived in <span class="mono">weight-space-vision-lab</span>. Cross-runtime verification (<span class="mono">python3 tests/parity_test.py</span>) confirms <strong>120/120 (100.00%)</strong> argmax agreement between Python and browser TypeScript Float32 inference (max |Δlogit| ≤ 10<sup>−4</sup>). Table 4 lists all eight verified SHA-256 digests.</p>
+<p>All eight checkpoints, official MNIST archives, <span class="mono">data/repair_set_R.json</span>, training/evaluation scripts (<span class="mono">train_v3/</span>, <span class="mono">experiment_v3/run_slot8_cwsr_qp.ts</span>), and the standalone zero-API-key browser Float32 verification stand (<a href="https://digits.unseenengine.tech/">digits.unseenengine.tech</a>) are publicly archived in <a href="https://github.com/engineunseen/digits-weight-space-lab"><span class="mono">github.com/engineunseen/digits-weight-space-lab</span></a>. Cross-runtime verification (<span class="mono">python3 tests/parity_test.py</span>) confirms <strong>120/120 (100.00%)</strong> argmax agreement between Python and browser TypeScript Float32 inference (max |Δlogit| ≤ 10<sup>−4</sup>). Table 4 lists all eight verified SHA-256 digests.</p>
 
 <div class="table-wrap">
   <div class="table-cap"><strong>TABLE 4.</strong> Cryptographic SHA-256 registry of all eight verified checkpoints (Slots 1–7 frozen in <span class="mono">public/weights/</span>; Slot 8 in <span class="mono">experiment_v3/</span>).</div>

@@ -1,34 +1,37 @@
 \documentclass[11pt,a4paper]{article}
 
+\usepackage[margin=0.82in]{geometry}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{microtype}
-\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{multirow}
 \usepackage{array}
-\usepackage{geometry}
 \usepackage{xcolor}
-\usepackage{enumitem}
-\usepackage{caption}
 \usepackage{hyperref}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
 
-\geometry{margin=0.85in}
-\captionsetup{font=small,labelfont=bf}
-
-\definecolor{accentRed}{HTML}{F0402A}
-\definecolor{accentBlue}{HTML}{0284C7}
-\definecolor{inkBlack}{HTML}{05080F}
+\definecolor{swissred}{HTML}{F0402A}
+\definecolor{swissink}{HTML}{05080F}
+\definecolor{swissblue}{HTML}{0284C7}
+\definecolor{swissgreen}{HTML}{059669}
 
 \hypersetup{
   colorlinks=true,
-  linkcolor=accentBlue,
-  citecolor=accentBlue,
-  urlcolor=accentBlue,
-  pdftitle={Zero-Gradient Weight-Space Repair in Convolutional Vision: From Interactive Human-LLM Synapse Surgery to Certifiable Asymmetric OOD-Constrained CWSR-QP},
-  pdfauthor={Andrew Turtsevych (Andrii G. Turtsevych)}
+  linkcolor=swissink,
+  citecolor=swissblue,
+  urlcolor=swissblue,
+  pdftitle={Zero-Gradient Weight-Space Repair in Convolutional Vision},
+  pdfauthor={Andrii G. Turtsevych}
 }
+
+\captionsetup{font=small,labelfont={bf,color=swissink}}
+\setlist{nosep,leftmargin=1.4em}
 
 \title{\textbf{Zero-Gradient Weight-Space Repair in Convolutional Vision:\\
 From Interactive Human--LLM Synapse Surgery to Certifiable\\
@@ -37,217 +40,173 @@ Asymmetric OOD-Constrained CWSR-QP}}
 \author{
   \textbf{Andrew Turtsevych (Andrii G.\ Turtsevych)}\\
   Founder \& CEO, UNSEEN ENGINE $\cdot$ ATDIGIT Research Lab\\
-  ORCID: \href{https://orcid.org/0009-0006-3537-2332}{0009-0006-3537-2332} $\cdot$
+  ORCID: \href{https://orcid.org/0009-0006-3537-2332}{0009-0006-3537-2332}\\
   \href{https://unseenengine.tech/}{unseenengine.tech} $\cdot$
   Live Stand: \href{https://digits.unseenengine.tech/}{digits.unseenengine.tech}\\
+  Code: \href{https://github.com/engineunseen/digits-weight-space-lab}{github.com/engineunseen/digits-weight-space-lab}\\
   \texttt{andrew@unseenengine.tech} $\cdot$ \texttt{turtsevych@gmail.com}
 }
 
-\date{December 2026 \\ \small UNSEEN ENGINE Technical Paper (Stand v4.0.9 + Slot 8 CWSR-QP $\cdot$ 8/8 SHA-256 Verified)}
+\date{December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Computer vision models exhibit pronounced ``jagged'' fragility: a $77{,}611$-parameter $64\times 64$ Depthwise-Separable Vision CNN achieving $96.71\%$ on clean MNIST ($n=10{,}000$), $92.2\%$ under $\pm 45^\circ$ rotation, and $88.8\%$ on blind Out-of-Distribution (OOD) rejection ($n=1{,}000$, native Class~10) collapses to $10.4\%$ ($5/48$) when presented with angular digits inside dashed guide frames (\emph{Repair Set~$R$}, $n=130$; $R_{\mathrm{train}}=82$, strictly held-out $R_{\mathrm{test}}=48$). Standard full-network fine-tuning (SGD/Adam) recovers the shift but modifies $88.9\%$ of all weights, inducing silent nominal churn and degrading safety-critical OOD margins.
-
-Extending both direct LLM weight-space programming~\cite{takehi2026sparks} and closed-form Counterfactual Weight-Space Repair (CWSR)~\cite{turtsevych2026cwsr} from toy MLPs to convolutional vision, we introduce a \textbf{Two-Phase Discovery-to-Certification Paradigm}: (i)~using multi-round interactive Human--LLM synapse dialogue as an R\&D microscope to localize causal circuits without gradient descent, and (ii)~distilling those mechanistic findings into a deterministic, LLM-free, SGD-free convex solver---\textbf{Asymmetric OOD-Constrained CWSR-QP}---suitable for safety-critical certification (ISO~26262 / SOTIF). Under a strict four-barrier zero-leakage protocol across eight SHA-256-verified interventions: Interactive Round~2+ (Slot~4) reaches $68.8\%$ ($33/48$, $+28/-0$, $p=7.45\times 10^{-9}$) editing only $117$ synapses ($0.15\%$ of parameters) at $65.8\%$ Blind OOD; isotropic closed-form CWSR (Slot~5, $52\text{ ms}$) reaches $50.0\%$ ($24/48$) while preserving $85.7\%$ Blind OOD; and our distilled \textbf{Slot~8 Asymmetric CWSR-QP} ($0$~LLM, $0$~SGD, $2.88\text{ s}$, $\Delta W=456$) closes the entire $+18.8\text{ pp}$ gap over isotropic CWSR---matching Human--LLM surgery at $\mathbf{68.8\%}$ ($33/48$, $+29/-1$, $p=5.77\times 10^{-8}$) while preserving $\mathbf{85.6\%}$ Blind OOD ($+19.8\text{ pp}$ safer than Slot~4+ and $+4.0\text{ pp}$ safer than Full SGD). Comparing against frozen-base $+16$ Structural Growth ($75.0\%$, $87.2\%$ Blind OOD, $92.0\%$ Rot~$\pm 45^\circ$) and Full SGD ($83.3\%$, $81.6\%$ Blind OOD, $87.1\%$ Rot~$\pm 45^\circ$) decomposes the entire failure gap into linear-head calibration ($+58.3\text{ pp}$), hidden ReLU capacity ($+6.2\text{ pp}$), and convolutional plasticity ($+8.3\text{ pp}$), while transparently exposing CWSR-QP's geometric rotation trade-off ($71.1\%$ Rot~$\pm 45^\circ$) as the next research frontier.
+Pre-trained convolutional vision classifiers routinely achieve high nominal accuracy yet degrade severely under structured out-of-distribution (OOD) shifts absent from training augmentations. On an auditable 77,611-parameter $64\times 64$ Depthwise-Separable CNN attaining $96.71\%$ on clean MNIST ($n=10{,}000$), $92.2\%$ under $\pm 45^\circ$ rotation, and $88.8\%$ on blind OOD rejection ($n=1{,}000$, native Class~10), presenting angular digits inside dashed guide frames (\emph{Repair Set $R$}, $n=130$; $R_{\mathrm{train}}=82$, strictly held-out $R_{\mathrm{test}}=48$) reduces accuracy to $10.4\%$ ($5/48$). Extending direct LLM weight-space programming and closed-form Counterfactual Weight-Space Repair (CWSR) from compact low-dimensional MLP control policies (64--290 parameters) to convolutional vision, we introduce a \textbf{Two-Phase Discovery-to-Certification Paradigm}. Across eight SHA-256-verified interventions under a four-barrier zero-leakage protocol, interactive Human--LLM synapse surgery (Slot~4) reaches $68.8\%$ ($33/48$, $p=7.45\times 10^{-9}$) editing $117$ weights ($0.15\%$ of parameters) at $65.8\%$ Blind OOD, while isotropic CWSR (Slot~5, $52\,\mathrm{ms}$) achieves $50.0\%$ at $85.7\%$ Blind OOD. Distilling these findings into a deterministic, LLM-free, SGD-free convex solver---\textbf{Asymmetric OOD-Constrained CWSR-QP (Slot~8, $2.88\,\mathrm{s}$)}---matches the $68.8\%$ ($33/48$) zero-SGD ceiling while retaining $85.6\%$ Blind OOD ($+19.8\,\mathrm{pp}$ above Slot~4 and $+4.0\,\mathrm{pp}$ above Full SGD), decomposing the $10.4\%\to 83.3\%$ recovery into linear-head calibration ($+58.3\,\mathrm{pp}$), hidden ReLU capacity ($+6.2\,\mathrm{pp}$), and convolutional plasticity ($+8.3\,\mathrm{pp}$).
 \end{abstract}
 
-% ==============================================================================
 \section{Introduction}
-\label{sec:intro}
-
-Despite impressive accuracy on standard benchmarks, modern visual perception systems remain shockingly brittle to structured ``Black Swan'' edge cases. Even after training a multi-domain $64\times 64$ Depthwise-Separable CNN with extensive affine augmentations ($\pm 58^\circ$ rotation, aspect distortion, stroke-width variation) and a dedicated 11th OOD rejection class, introducing simple dashed guide frames around handwritten digits causes accuracy to plunge from $96.71\%$ to $10.4\%$. In autonomous driving and Physical AI, encountering such unseen visual blind spots creates an acute \textbf{Weight-Space Repair Trilemma}:
-\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{Cost and Safety Drift under Full SGD:} Unfreezing the entire network to fine-tune on a small incident set ($n \sim 10^2$) modifies nearly all parameters, causing silent classification flips on nominal data, eroding calibrated OOD rejection, and invalidating prior regression certification (ISO~26262 / SOTIF).
-  \item \textbf{The Certification Barrier of LLM Dialogue:} Recent work by Takehi et al.~\cite{takehi2026sparks} showed that frontier LLMs can directly edit neural weights without gradients on toy 2-layer MLPs. While we demonstrate that multi-round Human--LLM dialogue scales remarkably well to a $77{,}611$-parameter Vision CNN ($10.4\% \to 68.8\%$ via $117$ edits), no automotive OEM, insurer, or safety regulator will certify an opaque multi-turn LLM chat session inside an L4/L5 perception stack.
-  \item \textbf{Selectivity vs.\ Separability Bounds:} Analytical null-space projection (CWSR~\cite{turtsevych2026cwsr}) provides millisecond deterministic guarantees, yet isotropic regularization ($\gamma I$) under-utilizes the frozen feature space ($50.0\%$ vs.\ $68.8\%$), while keeping upstream convolutions frozen imposes a measurable linear-separability ceiling.
+Deploying neural perception modules in safety-critical domains such as autonomous driving, robotics, and industrial optical inspection exposes a persistent reliability gap between nominal benchmark performance and structured edge-case robustness. Even compact convolutional architectures trained with comprehensive geometric augmentations (affine shear, large-angle rotation up to $\pm 58^\circ$, aspect-ratio distortion, and morphological stroke variation) alongside an explicit Out-of-Distribution (OOD) rejection class remain vulnerable to localized visual interference patterns absent during training. When such a structured blind spot surfaces post-deployment, engineering teams confront an acute \textbf{Weight-Space Repair Trilemma}:
+\begin{enumerate}
+  \item \textbf{Global Perturbation and Safety Regression under Full Backpropagation (SGD/Adam):} Unfreezing an entire convolutional network to fine-tune on a small failure set ($n\sim 10^2$) modifies the vast majority of learned parameters, inducing silent classification churn across nominal operating regimes, eroding calibrated OOD rejection margins, degrading certified geometric invariances, and invalidating prior regression verification under ISO~26262 and SOTIF (ISO~21448).
+  \item \textbf{The Certification Barrier of Heuristic LLM Weight Editing:} Recent work on weight-space programming~\cite{takehi2026wsp} demonstrated that reasoning language models can inspect parameter matrices and propose sparse weight edits without gradient descent on compact two-layer MLPs. While our experiments confirm that multi-round Human--LLM dialogue scales effectively to a 77,611-parameter convolutional vision model ($10.4\%\to 68.8\%$ via 117 edits), an interactive, stochastic LLM dialogue cannot serve directly as a certifiable production patch mechanism for safety-critical regulators.
+  \item \textbf{Selectivity and Feature-Separability Limits in Frozen-Backbone Repair:} Closed-form analytical projection into the null space of nominal activation covariance (CWSR~\cite{turtsevych2026cwsr}) provides millisecond deterministic execution and strong OOD preservation, yet isotropic scalar regularization ($\gamma I$) uniformly damps both safe class-discriminative synapses and OOD-critical neurons, leaving an $18.8\,\mathrm{pp}$ selectivity gap inside the same frozen representation. Furthermore, keeping convolutional layers frozen imposes a strict linear-separability ceiling that must be quantified rather than obscured.
 \end{enumerate}
 
-\paragraph{The Two-Phase Discovery-to-Certification Paradigm.}
-This paper directly continues our foundational CWSR study~\cite{turtsevych2026cwsr} (which repaired $64$- and $290$-parameter MLP autopilot policies and established in its closing boundary analysis that visual domains require a convolutional encoder ahead of weight-space repair). We move from toy MLPs to a universally auditable $77{,}611$-parameter Vision CNN with native OOD detection and demonstrate a complete engineering loop:
-\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{Phase 1 (Interactive Microscope, Slots~2--4):} Multi-round Human--LLM synapse surgery scales zero-SGD editing to convolutional vision ($56.3\% \to 60.4\% \to 68.8\%$, $117$ weights) and isolates exact causal circuits (`w0[65]`, `w6[84]`, `w7[61]`, OOD units `j15/j75/j87`).
-  \item \textbf{Phase 2 (Certifiable Pure-Math Distillation, Slot~8):} Distilling those mechanistic discoveries into \textbf{Asymmetric OOD-Constrained CWSR-QP} (Eq.~\eqref{eq:cwsr_qp}) eliminates the LLM completely: a deterministic convex solve inside nominal null-space $P_\perp$ matches the Human--LLM ceiling ($\mathbf{68.8\%}$) in $2.88\text{ s}$ while preserving $\mathbf{85.6\%}$ Blind OOD ($+19.8\text{ pp}$ over Slot~4+, $+4.0\text{ pp}$ over Full SGD).
-  \item \textbf{Exact Structural Decomposition (Slots~1--8):} Benchmarking against frozen-base $+16$ Growth ($75.0\%$) and Full SGD ($83.3\%$) separates linear-head miscalibration ($+58.3\text{ pp}$), hidden ReLU capacity ($+6.2\text{ pp}$), and backbone plasticity ($+8.3\text{ pp}$), while transparently documenting CWSR-QP's unguarded rotation drift ($71.1\%$ Rot~$\pm 45^\circ$).
+\subsection{Contributions and Continuation of Prior CWSR Research}
+This study directly continues our foundational work on Counterfactual Weight-Space Repair (CWSR)~\cite{turtsevych2026cwsr}, which established null-space projected synapse surgery on compact low-dimensional MLP control policies (64--290 parameters) for coupled autonomous driving hazards and a 56-parameter 3D-Mesh vs.\ Gaussian Splat curation gate. Here we transfer weight-space repair to convolutional computer vision on an auditable 77,611-parameter $64\times 64$ Depthwise-Separable CNN with native 11-class OOD detection and make four concrete contributions:
+\begin{itemize}
+  \item \textbf{Scaling Multi-Round Weight-Space Programming to Convolutional Vision (Slots~2--4):} Multi-round interactive Human--LLM dialogue ($56.3\%\to 60.4\%\to 68.8\%$) systematically outperforms single-shot autonomous editing while isolating causal synapse circuits in $W_{\mathrm{head}}$.
+  \item \textbf{Two-Phase Discovery-to-Certification Paradigm \& Asymmetric CWSR-QP (Slot~8):} Using LLM dialogue strictly as an R\&D diagnostic microscope, we distill its selectivity into a deterministic, LLM-free, SGD-free convex solver (Eq.~\ref{eq:cwsr_qp}) that matches the $68.8\%$ ($33/48$) zero-SGD ceiling in $2.88\,\mathrm{s}$ while retaining $85.6\%$ Blind OOD ($+19.8\,\mathrm{pp}$ above Slot~4+ and $+4.0\,\mathrm{pp}$ above Full SGD).
+  \item \textbf{Exact Structural Decomposition (Slots~1--8):} We decompose the $10.4\%\to 83.3\%$ recovery into linear-head calibration ($+58.3\,\mathrm{pp}$, $80\%$ of Full SGD's net gain), hidden ReLU capacity ($+6.2\,\mathrm{pp}$ via frozen-base $+16$ Growth), and convolutional plasticity ($+8.3\,\mathrm{pp}$ via Full SGD).
+  \item \textbf{Transparent Trade-Off Auditing \& Full Reproducibility:} We report Slot~8's unguarded geometric rotation trade-off ($71.1\%$ Rot $\pm 45^\circ$), verify $120/120$ ($100.00\%$) Python-vs-TypeScript Float32 inference parity ($\max|\Delta\mathrm{logit}|\le 10^{-4}$), and release all eight SHA-256-sealed checkpoints alongside the standalone verification stand at \url{https://digits.unseenengine.tech}.
 \end{itemize}
 
-% ==============================================================================
 \section{Related Work and Physical Analogy}
-\label{sec:related}
+\textbf{Direct Weight-Space Programming.} Takehi et al.~\cite{takehi2026wsp} showed that reasoning LLMs can natively read and edit parameter tensors of compact two-layer MLPs to resolve RL deadlocks without backpropagation. Our Stage~A experiments evaluate this paradigm on a 77,611-parameter convolutional vision network with spatial pooling and a competing native OOD rejection class.\\
+\textbf{Null-Space Model Editing and Continual Learning.} ROME~\cite{meng2022rome} and MEMIT~\cite{meng2023memit} formulate factual editing in transformers as constrained least-squares updates preserving background covariance. Orthogonal Weight Modification (OWM)~\cite{zeng2019owm} projects gradients onto the orthogonal complement of prior input subspaces. CWSR~\cite{turtsevych2026cwsr} extended right-projected null-space surgery to closed-loop vehicle control under Conditional Value-at-Risk ($\mathrm{sCVaR}_\alpha$)~\cite{rockafellar2000cvar,chow2018cvar}. Here we advance CWSR from isotropic scalar ridge regularization to anisotropic per-neuron OOD stiffness ($\Gamma_{\mathrm{OOD}}$) with explicit convex $\mathrm{sCVaR}_\alpha$ margin constraints.\\
+\textbf{Condensed-Matter Physical Analogy.} Isolating localized failure-inducing synaptic directions from heavy-tail error ensembles while preserving the bulk nominal covariance manifold shares a direct mathematical structure with inverse microstructural defect analysis in X-ray diffraction of eutectic composites and single-crystal nickel-based superalloys~\cite{barabash1995reciprocal,barabash1997diffuse}, where localized lattice distortions and $\gamma'$-phase precipitates are reconstructed from diffuse scattering tails around reciprocal-lattice nodes without perturbing the underlying Bragg crystal lattice.
 
-Takehi et al.~\cite{takehi2026sparks} pioneered zero-gradient weight-space programming by prompting LLMs to edit small 2-layer MLPs. In transformer memory editing and continual learning, ROME~\cite{meng2022rome}, MEMIT~\cite{meng2023memit}, and Orthogonal Weight Modification (OWM)~\cite{zeng2019owm} protect nominal behavior by projecting updates orthogonal to prior feature covariance. CWSR~\cite{turtsevych2026cwsr} adapted right-projected null-space surgery to closed-loop physical control under Conditional Value-at-Risk ($\mathrm{sCVaR}_\alpha$)~\cite{rockafellar2000cvar,chow2018risk} tail metrics. Conceptually, localizing sparse synaptic defects from anomalous failure tails while preserving the bulk nominal manifold mirrors inverse microstructural defect reconstruction in crystalline alloys via reciprocal-lattice point shape and diffuse X-ray scattering~\cite{barabash1995reciprocal,barabash1997diffuse}.
+\section{Architecture, Native OOD Detection, and Repair Set $R$}
+All eight checkpoints share a deterministic Float32 preprocessing pipeline (perimeter polarity check, minimum-stroke noise gate, aspect-preserving $44\times 44$ bounding-box scaling centered by COM at $(31.5,31.5)$ inside a $[0,1]$-normalized $64\times 64$ tensor). The reference model (\texttt{cnn-64-11-ref3}, seed $=42$) is a 77,611-parameter MobileNet-style Depthwise-Separable Vision CNN~\cite{howard2017mobilenets}:
+\begin{itemize}
+  \item \textbf{Convolutional Backbone (2,720 params):} \texttt{Conv1} ($1\to 16$, $3\times 3$, stride 2, ReLU) $\to$ MaxPool $2\times 2$ $\to$ \texttt{DW/PW} ($16\to 32$, ReLU) $\to$ MaxPool $2\times 2$ $\to$ \texttt{DW/PW} ($32\to 48$, ReLU) $\to$ MaxPool $4\times 4$ $\to$ Flatten ($768$).
+  \item \textbf{Hidden Layer \texttt{FC1} (73,824 params):} Dense $768\to 96$ with ReLU (expanded to $h=112$, $+12{,}480$ params in Slot~6 while keeping all conv layers and original 96 units frozen).
+  \item \textbf{11-Class Readout Head $W_{\mathrm{head}}$ (1,067 params):} Dense $96\to 11$ ($1{,}056$ synapses $+11$ biases) over digits $0\text{--}9$ and native Class~10 (\texttt{Out of range}).
+\end{itemize}
+Base CNN (Slot~1) was trained for 4 epochs with Adam ($\mathrm{lr}=2\times 10^{-3}$, batch $=64$, weight decay $=10^{-4}$) on 55,000 multi-domain augmented MNIST digits~\cite{lecun1998mnist} per epoch plus 12,000 canvas-matched Class-10 OOD inputs per epoch. \emph{Repair Set $R$} (\texttt{data/repair\_set\_R.json}, $n=130$) organizes six-segment postal-index stencil interference into four blocks: \texttt{b1} (crisp 100\% dashed frame; $21/11$), \texttt{b2} (faint 55\%/25\% dash; $21/12$), \texttt{b3} (freehand dash + OOD negatives; $20/12$), and \texttt{b4} (bare angular stencil digits; $20/13$).
 
-% ==============================================================================
-\section{Architecture, Native OOD Detection, and Repair Set \texorpdfstring{$R$}{R}}
-\label{sec:arch}
+\begin{figure}[t]
+  \centering
+  \begin{subfigure}[b]{0.49\textwidth}
+    \includegraphics[width=\textwidth]{figures/stand_before_base.png}
+    \caption{Base CNN (Slot~1) $\to$ \texttt{Out of range} ($89.5\%$)}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.49\textwidth}
+    \includegraphics[width=\textwidth]{figures/stand_after_int4.png}
+    \caption{Slot~4+ (0 SGD, 117w) $\to$ Digit \textbf{5} ($96.3\%$)}
+  \end{subfigure}
+  \caption{Live client-side Float32 demonstration on \texttt{digits.unseenengine.tech} (\texttt{WEIGHT-SPACE LAB v4.1.0}).}
+  \label{fig:stand}
+\end{figure}
 
-All eight checkpoints share a frozen preprocessing pipeline (auto-polarity, min-stroke noise gate, aspect-preserving $44\times 44$ COM-centered crop inside $64\times 64$ $[0,1]$) and a $77{,}611$-parameter Depthwise-Separable CNN~\cite{howard2017mobilenets} (\texttt{cnn-64-11-ref3}, $\mathrm{seed}=42$): \texttt{Conv1} ($1\to 16$, $3\times 3$ s2) $\to$ \texttt{DW/PW} ($16\to 32$) $\to$ \texttt{DW/PW} ($32\to 48$, $2{,}720$ backbone params) $\to$ \texttt{FC1} ($768\to 96$ ReLU, $73{,}824$ params; expanded to $112$ in Slot~6) $\to$ $W_{\mathrm{head}}$ ($96\to 11$ Softmax, $1{,}056$ synapses + $11$ biases). The Base CNN was trained for $4$ epochs on $55{,}000$ multi-domain augmented MNIST digits~\cite{lecun1998gradient} plus $12{,}000$ Class-10 OOD samples per epoch, and certified on $4\times 10\text{k}$ geometric domains plus $1{,}000$ blind OOD spirographs/knots and $1{,}000$ noise OOD probes ($\mathrm{seed}=99911$).
+\section{Experimental Protocol and Four Anti-Leakage Barriers}
+To prevent holdout contamination across interactive, analytical, and gradient-based interventions, we enforce four barriers: (1)~\textbf{Strict Chronological Split} ($R_{\mathrm{train}}=82$, variants 1--2; strictly held-out $R_{\mathrm{test}}=48$, variants 3+); (2)~\textbf{Zero Gradient Hints} in autonomous LLM editing (Slot~2, 3 closed rounds on $R_{\mathrm{train}}$ activations only); (3)~\textbf{Cryptographic Stage Sealing} (SHA-256 digests in \texttt{public/manifest.json} sealed per stage; Slot~8 executed in standalone \texttt{experiment\_v3/run\_slot8\_cwsr\_qp.ts}); and (4)~\textbf{Strict 2-Fold Internal CV} within $R_{\mathrm{train}} + \texttt{val5k}$ (plus training-replay OOD for Slot~8) with zero access to $R_{\mathrm{test}}$, MNIST 10k, or Blind OOD 1k.
 
-\emph{Repair Set~$R$} (\texttt{data/repair\_set\_R.json}, $n=130$) targets structured guide-frame interference inspired by postal-index stencils across four blocks: \texttt{b1} crisp $100\%$ dashed frame ($R_{\mathrm{train}}=21, R_{\mathrm{test}}=11$), \texttt{b2} faint variable dash ($21/12$), \texttt{b3} freehand dashed frame + empty-box OOD negatives ($20/12$), and \texttt{b4} bare angular digits ($20/13$). Variants $1\text{--}2$ form $R_{\mathrm{train}}$ ($n=82$); variants $3+$ form strictly held-out $R_{\mathrm{test}}$ ($n=48$). Four anti-leakage barriers isolate all tuning and interactive sessions from $R_{\mathrm{test}}$, MNIST~$10\text{k}$, and Blind OOD~$1\text{k}$.
-
-% ==============================================================================
 \section{Mathematical Formulations: CWSR and Asymmetric CWSR-QP}
-\label{sec:math}
-
-Let $H_{\mathrm{nom}} \in \mathbb{R}^{d \times N_{\mathrm{nom}}}$ ($d=96$) denote frozen \texttt{FC1} activations on nominal replay data ($1{,}500$ digits + $350$ training-replay OOD samples), with covariance $\Sigma_{\mathrm{nom}} = \frac{1}{N_{\mathrm{nom}}} H_{\mathrm{nom}} H_{\mathrm{nom}}^\top$ and top-$r_{\mathrm{prin}}$ eigenvectors $U_{\mathrm{prin}}$. Defining the null-space projector $P_\perp = I_d - U_{\mathrm{prin}} U_{\mathrm{prin}}^\top$, isotropic CWSR (Slot~5) solves:
+Let $H_{\mathrm{nom}}\in\mathbb{R}^{d\times N_{\mathrm{nom}}}$ ($d=96$) denote frozen \texttt{FC1} ReLU activations over nominal replay data, with covariance $\Sigma_{\mathrm{nom}}=\frac{1}{N_{\mathrm{nom}}}H_{\mathrm{nom}}H_{\mathrm{nom}}^\top = U\Lambda U^\top$, principal subspace $U_{\mathrm{prin}}\in\mathbb{R}^{d\times r_{\mathrm{prin}}}$, and orthogonal null-space projector $P_\perp = I_d - U_{\mathrm{prin}}U_{\mathrm{prin}}^\top$. Isotropic CWSR (Slot~5) solves:
 \begin{equation}
-  \Delta W_{\mathrm{CWSR}} = \arg\min_{\Delta W \, U_{\mathrm{prin}} = 0} \;
-  \frac{1}{2}\left\| (W_0 + \Delta W) H_{\mathrm{tail}} - Y_{\mathrm{target}} \right\|_F^2
-  + \frac{\gamma}{2} \left\| \Delta W \right\|_F^2,
+  \Delta W_{\mathrm{CWSR}} = \arg\min_{\Delta W\,U_{\mathrm{prin}}=0}\;\frac{1}{2}\|(W_0+\Delta W)H_{\mathrm{tail}}-Y_{\mathrm{target}}\|_F^2 + \frac{\gamma}{2}\|\Delta W\|_F^2.
   \label{eq:cwsr}
 \end{equation}
-which runs in $52.3\text{ ms}$ ($r_{\mathrm{prin}}=3/96$, $\gamma=150$) and preserves $85.7\%$ Blind OOD, but plateaus at $50.0\%$ on $R_{\mathrm{test}}$ because scalar $\gamma I$ over-damps safe digit synapses while failing to distinguish pure Class-10 OOD detectors.
+Eq.~\eqref{eq:cwsr} runs in $52.3\,\mathrm{ms}$ ($r_{\mathrm{prin}}=3/96$, $\gamma=150$) and preserves $85.7\%$ Blind OOD, but reaches only $50.0\%$ on $R_{\mathrm{test}}$ because scalar $\gamma I_d$ damps safe digit-repair units uniformly alongside OOD-critical neurons.
 
-Distilling the mechanistic finding from Slot~4+ (where selectively protecting OOD units lifted $R_{\mathrm{test}}$ to $68.8\%$), \textbf{Asymmetric OOD-Constrained CWSR-QP (Slot~8)} replaces isotropic $\gamma I$ with an automatically computed per-neuron OOD stiffness matrix $\Gamma_{\mathrm{OOD}} = \mathrm{diag}(\gamma_j)$ where $\gamma_j = \gamma_{\mathrm{base}}\bigl(1 + \beta_{\mathrm{ood}} \max(0, s_j - 1)^2\bigr)$ for neurons with empirical replay OOD-to-digit ratio $s_j > 1$ and $w_{10,j}^0 > 0$, paired with an explicit convex $\mathrm{sCVaR}_\alpha$ OOD margin penalty inside $P_\perp$:
+To capture Phase~1 selectivity deterministically without LLMs or SGD, we compute each hidden neuron's OOD selectivity strictly from nominal training replay: $s_j = \mathbb{E}[h_j\mid \mathrm{replay\;OOD}] / (\mathbb{E}[h_j\mid \mathrm{replay\;digits}]+10^{-3})$, assigning anisotropic stiffness $\Gamma_{\mathrm{OOD}}=\mathrm{diag}(\gamma_1,\dots,\gamma_d)$ with $\gamma_j = \gamma_{\mathrm{base}}(1+\beta_{\mathrm{ood}}\max(0,s_j-1)^2)$ for units with $s_j>1$ and $w_{10,j}^0>0$ (automatically isolating \texttt{j8, j17, j41, j13, j35, j61, j65, j48, j31, j16}). \textbf{Asymmetric OOD-Constrained CWSR-QP (Slot~8)} minimizes:
 \begin{equation}
-\begin{aligned}
-  \min_{\Delta W \, U_{\mathrm{prin}} = 0} \quad &
-  \mathcal{L}_{\mathrm{CE}}\!\left(W_0 + \Delta W;\, R_{\mathrm{train}}\right)
-  + \frac{1}{2}\left\| \Delta W \, \Gamma_{\mathrm{OOD}}^{1/2} \right\|_F^2 \\
-  & + \lambda_{\mathrm{ood}}\,\mathrm{sCVaR}_{\alpha}\!\Bigl(\bigl[\max_{c \ne 10} z_c(h_m) - z_{10}(h_m) + m_{\mathrm{ood}}\bigr]_+\Bigr)_{m \in \mathcal{D}_{\mathrm{replayOOD}}}
-  + \lambda_{\mathrm{nom}}\,\mathcal{L}_{\mathrm{CE}}\!\left(W_0 + \Delta W;\, \mathcal{D}_{\mathrm{replayDig}}\right).
-\end{aligned}
-\label{eq:cwsr_qp}
+  \min_{\Delta W\,U_{\mathrm{prin}}=0}\;\mathcal{L}_{\mathrm{CE}}(W_0+\Delta W; R_{\mathrm{train}}) + \frac{1}{2}\|\Delta W\,\Gamma_{\mathrm{OOD}}^{1/2}\|_F^2 + \lambda_{\mathrm{ood}}\,\mathrm{sCVaR}_\alpha\!\left(\left[\max_{c\neq 10} z_c - z_{10} + m_{\mathrm{ood}}\right]_+\right) + \lambda_{\mathrm{nom}}\,\mathcal{L}_{\mathrm{CE}}(W_0+\Delta W; \mathcal{D}_{\mathrm{replayDig}}).
+  \label{eq:cwsr_qp}
 \end{equation}
-Eq.~\eqref{eq:cwsr_qp} is strictly convex, deterministic (zero SGD epochs, zero randomness, zero LLM), and solved via Nesterov Accelerated Projected Gradient onto $P_\perp$ ($r_{\mathrm{prin}}=7/96$, $2.88\text{ s}$) with hyperparameters selected strictly via 2-fold internal CV on $R_{\mathrm{train}} + \texttt{val5k} + \mathcal{D}_{\mathrm{replayOOD}}$ (zero access to $R_{\mathrm{test}}$ or Blind OOD~$1\text{k}$).
+Deterministic Nesterov Accelerated Projected Gradient Descent ($G\leftarrow G P_\perp$) converges to the unique global optimum in $2.88\,\mathrm{s}$ ($r_{\mathrm{prin}}=7/96$, $\gamma_{\mathrm{base}}=0.02$, $\beta_{\mathrm{ood}}=5$, $\lambda_{\mathrm{ood}}=0.3$, $\lambda_{\mathrm{nom}}=1.0$).
 
-% ==============================================================================
-\section{Experimental Results (All Eight Verified Slots)}
-\label{sec:results}
-
-Tables~\ref{tab:main}--\ref{tab:domains} and Figures~\ref{fig:rtest_grid}--\ref{fig:blocks} present the complete eight-slot comparison audited directly from \texttt{results.json} and \texttt{experiment\_v3/slot8\_cwsr\_qp\_results.json}.
-
+\section{Quantitative Results Across All Eight Verified Slots}
 \begin{table}[t]
 \centering
-\caption{Complete eight-slot benchmark on $R_{\mathrm{train}}$ ($n=82$), strictly held-out $R_{\mathrm{test}}$ ($n=48$, with 95\% Wilson CI and exact two-sided McNemar $p$ vs.\ Base), MNIST test ($10\text{k}$), Blind OOD ($1\text{k}$), and wall-clock time.}
+\caption{Complete eight-slot benchmark on $R_{\mathrm{train}}$ (82), strictly held-out $R_{\mathrm{test}}$ (48, 95\% Wilson CI \& exact two-sided McNemar $p$ vs.\ Base), MNIST test (10k), Blind OOD (1k), and wall-clock time.}
 \label{tab:main}
-\resizebox{\textwidth}{!}{%
+\scriptsize
 \begin{tabular}{@{}lrrrrrrrr@{}}
 \toprule
-\textbf{Model (Slot)} & $\|\Delta W\|_0$ & $R_{\mathrm{train}}$ (82) & $R_{\mathrm{test}}$ (48) [95\% CI] & \textbf{Flips} & \textbf{McNemar $p$} & \textbf{MNIST 10k} & \textbf{Blind OOD} & \textbf{Time} \\
+\textbf{Model (Slot)} & $\|\Delta W\|_0$ & $R_{\mathrm{train}}$ (82) & $R_{\mathrm{test}}$ (48) [95\% CI] & Flips & McNemar $p$ & MNIST 10k & Blind OOD & Time \\
 \midrule
-1. Base CNN (\texttt{seed=42}) & $0$ & $9/82$ ($11.0\%$) & $5/48$ ($10.4\%$) $[4.5, 22.2]$ & --- & --- & $96.71\%$ & $\mathbf{88.8\%}$ & $745.1\text{ s}^\dagger$ \\
-2. Gemini 4 Hydrogen ($0$ SGD) & $78$ & $36/82$ ($43.9\%$) & $27/48$ ($56.3\%$) $[42.3, 69.3]$ & $+23/-1$ & $2.98\times 10^{-6}$ & $\mathbf{97.39\%}$ & $52.9\%$ & $54.30\text{ s}^*$ \\
-3. Interactive R1 ($0$ SGD) & $97$ & $40/82$ ($48.8\%$) & $29/48$ ($60.4\%$) $[46.3, 73.0]$ & $+25/-1$ & $8.05\times 10^{-7}$ & $96.29\%$ & $57.7\%$ & $55.68\text{ s}^*$ \\
-\textbf{4. Interactive R2+ [LLM Leader]} & $\mathbf{117}$ & $63/82$ ($76.8\%$) & $\mathbf{33/48\ (68.8\%)}$ $[54.7, 80.1]$ & $\mathbf{+28/-0}$ & $7.45\times 10^{-9}$ & $96.29\%$ & $65.8\%$ & $77.20\text{ s}^*$ \\
-5. Closed-Form CWSR ($0$ SGD) & $420$ & $34/82$ ($41.5\%$) & $24/48$ ($50.0\%$) $[36.4, 63.6]$ & $+19/-0$ & $3.81\times 10^{-6}$ & $95.87\%$ & $85.7\%$ & $\mathbf{0.052\text{ s}}$ \\
-\textbf{8. CWSR-QP [Pure-Math Leader]} & $456$ & $79/82$ ($96.3\%$) & $\mathbf{33/48\ (68.8\%)}$ $[54.7, 80.1]$ & $+29/-1$ & $5.77\times 10^{-8}$ & $94.78\%$ & $\mathbf{85.6\%}$ & $2.88\text{ s}$ \\
+1. Base CNN (seed=42) & 0 & 11.0\% & 10.4\% [4.5, 22.2] & --- & --- & 96.71\% & \textbf{88.8\%} & 745.1 s \\
+2. Gemini 4 Hydrogen (0 SGD) & 78 & 43.9\% & 56.3\% [42.3, 69.3] & $+23/-1$ & $2.98\text{e-}6$ & \textbf{97.39\%} & 52.9\% & 54.30 s \\
+3. Interactive R1 (0 SGD) & 97 & 48.8\% & 60.4\% [46.3, 73.0] & $+25/-1$ & $8.05\text{e-}7$ & 96.29\% & 57.7\% & 55.68 s \\
+4. Interactive R2+ [LLM] & 117 & 76.8\% & \textbf{68.8\%} [54.7, 80.1] & $+28/-0$ & $7.45\text{e-}9$ & 96.29\% & 65.8\% & 77.20 s \\
+5. Closed-Form CWSR (0 SGD) & 420 & 41.5\% & 50.0\% [36.4, 63.6] & $+19/-0$ & $3.81\text{e-}6$ & 95.87\% & 85.7\% & \textbf{0.052 s} \\
+\textbf{8. CWSR-QP [Pure-Math]} & \textbf{456} & \textbf{96.3\%} & \textbf{68.8\%} [54.7, 80.1] & $+29/-1$ & $5.77\text{e-}8$ & 94.78\% & \textbf{85.6\%} & 2.88 s \\
 \midrule
-6. $+16$ Growth (Frozen Base) & $12{,}480$ & $82/82$ ($100.0\%$) & $36/48$ ($75.0\%$) $[61.2, 85.1]$ & $+32/-1$ & $7.92\times 10^{-9}$ & $96.93\%$ & $87.2\%$ & $6.21\text{ s}$ \\
-\textbf{7. Full SGD/Adam [Overall]} & $68{,}971$ & $82/82$ ($100.0\%$) & $\mathbf{40/48\ (83.3\%)}$ $[70.4, 91.3]$ & $+37/-2$ & $2.84\times 10^{-9}$ & $97.01\%$ & $81.6\%$ & $62.87\text{ s}$ \\
+6. +16 Growth (Frozen Base) & 12,480 & 100.0\% & 75.0\% [61.2, 85.1] & $+32/-1$ & $7.92\text{e-}9$ & 96.93\% & 87.2\% & 6.21 s \\
+7. Full SGD/Adam [Overall] & 68,971 & 100.0\% & 83.3\% [70.4, 91.3] & $+37/-2$ & $2.84\text{e-}9$ & 97.01\% & 81.6\% & 62.87 s \\
 \bottomrule
-\end{tabular}}
-\vspace{2pt}
-\raggedright\footnotesize $^\dagger$Initial 4-epoch Base CNN training. $^*$LLM API inference latency (0 SGD FLOPs). Slot~8 solves Eq.~\eqref{eq:cwsr_qp} deterministically with 0 LLM and 0 SGD.
+\end{tabular}
 \end{table}
+
+Table~\ref{tab:main} and Figures~\ref{fig:rtest}--\ref{fig:weights} summarize all eight slots. Deterministic Slot~8 (CWSR-QP) closes the entire $+18.8\,\mathrm{pp}$ selectivity gap over isotropic CWSR ($50.0\%\to 68.8\%$, $33/48$, $p=5.77\times 10^{-8}$), matching Human--LLM Slot~4+ while preserving $85.6\%$ Blind OOD ($+19.8\,\mathrm{pp}$ above Slot~4+, $+4.0\,\mathrm{pp}$ above Full SGD) and $97.7\%$ Noise OOD. Across Stage~A and Stage~B, $+58.3\,\mathrm{pp}$ ($80\%$ of Full SGD's net recovery) lies strictly within linear head $W_{\mathrm{head}}$ at zero SGD, $+6.2\,\mathrm{pp}$ comes from frozen-base $+16$ hidden ReLU growth ($75.0\%$, $87.2\%$ Blind OOD, $92.0\%$ Rot $\pm 45^\circ$), and only $+8.3\,\mathrm{pp}$ requires unfreezing \texttt{Conv1--Conv3} in Full SGD (at the cost of $68{,}971$ modified weights, $-7.2\,\mathrm{pp}$ Blind OOD, and 238 silent MNIST flips).
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig1_rtest_grid.pdf}
-  \caption{\textbf{Representative held-out $R_{\mathrm{test}}$ inputs ($64\times 64$ CNN tensors, \texttt{b1--b4}) and prediction contrast.} Sample \texttt{b2-1-3} exposes the linear $W_{\mathrm{head}}$ separability wall (fixed only in Stage~B), while \texttt{b3-ood-1} shows Full SGD leaking an empty dashed frame (OOD) into digit~4 whereas Interactive~4+, CWSR, and $+16$ Growth preserve Class-10 rejection.}
-  \label{fig:rtest_grid}
+  \caption{Twelve diverse strictly held-out $R_{\mathrm{test}}$ inputs ($64\times 64$ CNN tensors across \texttt{b1--b4}) with 6-model prediction contrast including deterministic Slot~8 (\texttt{QP8}).}
+  \label{fig:rtest}
 \end{figure}
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig2_pareto_ood.pdf}
-  \caption{\textbf{Pareto frontier and Blind OOD safety--utility trade-off across all eight slots.} Deterministic Slot~8 (\textbf{CWSR-QP}, red star) closes the entire $+18.8\text{ pp}$ gap over isotropic CWSR ($50.0\% \to 68.8\%$), matching Human--LLM Slot~4+ while retaining $85.6\%$ Blind OOD ($+19.8\text{ pp}$ over Slot~4+, $+4.0\text{ pp}$ over Full SGD).}
+  \caption{Parameter-efficiency Pareto frontier and Blind OOD safety--utility trade-off across all eight verified slots.}
   \label{fig:pareto}
 \end{figure}
 
-\begin{table}[t]
-\centering
-\caption{Multi-domain geometric retention ($4\times 10\text{k}$), Noise OOD ($1\text{k}$), and exact per-block $R_{\mathrm{test}}$ accuracy (\texttt{b1}: $11$, \texttt{b2}: $12$, \texttt{b3}: $12$, \texttt{b4}: $13$).}
-\label{tab:domains}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}lccccccc@{}}
-\toprule
-\textbf{Model (Slot)} & \textbf{Clean} & \textbf{Narrow} & \textbf{Squashed} & \textbf{Rot $\pm 45^\circ$} & \textbf{Thick} & \textbf{Noise OOD} & \textbf{\texttt{b1} / \texttt{b2} / \texttt{b3} / \texttt{b4} ($R_{\mathrm{test}}$)} \\
-\midrule
-1. Base CNN & $96.71\%$ & $95.7\%$ & $93.2\%$ & $92.2\%$ & $89.5\%$ & $98.8\%$ & $9.1\% / 8.3\% / 16.7\% / 7.7\%$ \\
-2. Gemini 4 Hydrogen & $97.39\%$ & $94.8\%$ & $92.5\%$ & $90.6\%$ & $95.3\%$ & $94.0\%$ & $72.7\% / 41.7\% / 50.0\% / 61.5\%$ \\
-3. Interactive R1 & $96.29\%$ & $88.9\%$ & $88.5\%$ & $88.1\%$ & $93.3\%$ & $94.6\%$ & $72.7\% / 50.0\% / 50.0\% / 69.2\%$ \\
-4. Interactive R2+ & $96.29\%$ & $90.2\%$ & $86.9\%$ & $87.5\%$ & $93.0\%$ & $95.5\%$ & $90.9\% / 50.0\% / 66.7\% / 69.2\%$ \\
-5. CWSR $P_\perp$ & $95.87\%$ & $92.4\%$ & $91.6\%$ & $88.9\%$ & $90.3\%$ & $98.0\%$ & $45.5\% / 41.7\% / 50.0\% / 61.5\%$ \\
-\textbf{8. CWSR-QP (Eq.~\eqref{eq:cwsr_qp})} & $94.78\%$ & $88.3\%$ & $87.7\%$ & $71.1\%$ & $87.3\%$ & $97.7\%$ & $81.8\% / \mathbf{66.7\%} / 66.7\% / 61.5\%$ \\
-\midrule
-6. $+16$ Growth & $96.93\%$ & $95.0\%$ & $92.3\%$ & $\mathbf{92.0\%}$ & $91.0\%$ & $\mathbf{98.7\%}$ & $100.0\% / 58.3\% / 66.7\% / 76.9\%$ \\
-7. Full SGD/Adam & $97.01\%$ & $93.5\%$ & $91.1\%$ & $87.1\%$ & $92.8\%$ & $97.2\%$ & $100.0\% / 75.0\% / 75.0\% / 84.6\%$ \\
-\bottomrule
-\end{tabular}}
-\end{table}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_domain_histogram.pdf}
+  \caption{Multi-domain baseline hardening (Naive Control v2 vs.\ Base CNN v3) and complete 8-slot benchmark progression histogram extracted from \texttt{results.json} and \texttt{slot8\_cwsr\_qp\_results.json}.}
+  \label{fig:hist}
+\end{figure}
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig3_blocks_decomposition.pdf}
-  \caption{\textbf{Per-block trajectories across Slots~1--8 and exact failure-gap decomposition.} (A)~Slot~8 CWSR-QP raises faint-dash \texttt{b2} to $66.7\%$, surpassing both Slot~4+ ($50.0\%$) and $+16$ Growth ($58.3\%$). (B)~$80\%$ of Full SGD's net recovery ($+58.3\text{ pp}$) lies purely in $W_{\mathrm{head}}$ at 0~SGD.}
+  \caption{Per-block $R_{\mathrm{test}}$ trajectories across Slots~1--8 and exact structural decomposition of the $10.4\%\to 83.3\%$ recovery gap.}
   \label{fig:blocks}
 \end{figure}
 
-\paragraph{Key Scientific Findings.}
-\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{Successful Distillation of Human--LLM Surgery into Certifiable Math:} Without any LLM in the loop and without peeking at $R_{\mathrm{test}}$, Slot~8 \textbf{CWSR-QP} automatically discovered high-selectivity OOD units (`j8, j17, j41, j13, j35, j61, j65`) from training replay alone, matched Slot~4+'s exact held-out accuracy ($\mathbf{68.8\%}$, $33/48$), outperformed Slot~4+ and $+16$ Growth on faint-dash \texttt{b2} ($66.7\%$), and preserved $\mathbf{85.6\%}$ Blind OOD ($97.7\%$ Noise OOD).
-  \item \textbf{Exact Failure-Gap Decomposition:} Across the $10.4\% \to 83.3\%$ recovery, $+58.3\text{ pp}$ is linear-head calibration ($W_{\mathrm{head}}$, 0~SGD), $+6.2\text{ pp}$ requires hidden ReLU capacity ($+16$ Growth, retaining $87.2\%$ Blind OOD and $92.0\%$ Rot~$\pm 45^\circ$), and only $+8.3\text{ pp}$ requires unfreezing \texttt{Conv1--Conv3} (at the cost of Blind OOD $81.6\%$, Rot~$\pm 45^\circ$ $87.1\%$, and $238$ MNIST test flips $+134/-104$).
-  \item \textbf{Causal Circuits Isolated in $W_{\mathrm{head}}$:} Table~\ref{tab:circuits} summarizes the four dominant synapse circuits exposed during Phase~1 interactive surgery.
-\end{enumerate}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_mechanistic_weights.pdf}
+  \caption{Glass-box mechanistic weight audit decoded from frozen Float32 checkpoints: (A)~16 frozen $3\times 3$ \texttt{Conv1} filters; (B)~Slot~4+ sparse $\Delta W_{\mathrm{head}}$ ($117$ synapses); (C)~Slot~8 CWSR-QP $\Delta W_{\mathrm{head}}$ ($456$ null-space synapses) with $\Gamma_{\mathrm{OOD}}$-protected detectors marked in red.}
+  \label{fig:weights}
+\end{figure}
 
 \begin{table}[t]
 \centering
-\caption{Causal $W_{\mathrm{head}}$ synapse circuits isolated during Phase~1 zero-SGD Interactive Surgery (Slots~3--4).}
-\label{tab:circuits}
-\small
-\begin{tabular}{@{}lp{0.73\textwidth}@{}}
+\caption{Multi-domain geometric retention ($4\times 10\mathrm{k}$), Noise OOD (1k), and per-block $R_{\mathrm{test}}$ accuracy (\texttt{b1}: 11, \texttt{b2}: 12, \texttt{b3}: 12, \texttt{b4}: 13).}
+\label{tab:domains}
+\scriptsize
+\begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
-\textbf{Synapse Coordinates} & \textbf{Isolated Defect Mechanism \& Verified Surgical Patch} \\
+\textbf{Model (Slot)} & Clean & Narrow & Squashed & Rot $\pm 45^\circ$ & Thick & Noise OOD & \texttt{b1 / b2 / b3 / b4} \\
 \midrule
-\texttt{w0[65]}, \texttt{w0[60]} & Negative weights ($-0.37$, $-0.33$) suppressed boxed ``0'' into false Class~8 / Class~10; sign restoration recovered $4/4$ ``0'' on $R_{\mathrm{test}}$. \\
-\texttt{w6[84]}, \texttt{w6[65]} & Negative \texttt{w6[84]} routed bare angular ``6'' (\texttt{b4}) into ``5''; boosting \texttt{w6[84]} ($+0.48$) and \texttt{w6[65]} ($+0.36$) lifted held-out ``6'' to $4/4$ ($100\%$). \\
-\texttt{w0[62]}, \texttt{w0[84]} & Over-boosted weights ($+0.63$, $+0.62$) in Slot~3 pulled ``6'' and ``2'' into Class~0; calibrated suppression in Slot~4+ removed the attractor. \\
-\texttt{w7[61]}, \texttt{w10[15,75,87]} & Boosting \texttt{w7[61]} broke letter-``$\Pi$'' OOD rejection; protecting OOD detectors $j_{15}, j_{75}, j_{87}$ lifted Blind OOD ($57.7\% \to 65.8\%$) alongside $68.8\%$ $R_{\mathrm{test}}$. \\
+1. Base CNN & 96.71\% & 95.7\% & 93.2\% & \textbf{92.2\%} & 89.5\% & 98.8\% & 9.1 / 8.3 / 16.7 / 7.7\% \\
+2. Gemini 4 Hydrogen & 97.39\% & 94.8\% & 92.5\% & 90.6\% & 95.3\% & 94.0\% & 72.7 / 41.7 / 50.0 / 61.5\% \\
+3. Interactive R1 & 96.29\% & 88.9\% & 88.5\% & 88.1\% & 93.3\% & 94.6\% & 72.7 / 50.0 / 50.0 / 69.2\% \\
+4. Interactive R2+ & 96.29\% & 90.2\% & 86.9\% & 87.5\% & 93.0\% & 95.5\% & 90.9 / 50.0 / 66.7 / 69.2\% \\
+5. CWSR $P_\perp$ & 95.87\% & 92.4\% & 91.6\% & 88.9\% & 90.3\% & 98.0\% & 45.5 / 41.7 / 50.0 / 61.5\% \\
+\textbf{8. CWSR-QP (Eq.~2)} & 94.78\% & 88.3\% & 87.7\% & 71.1\% & 87.3\% & 97.7\% & 81.8 / \textbf{66.7} / 66.7 / 61.5\% \\
+\midrule
+6. +16 Growth & 96.93\% & 95.0\% & 92.3\% & \textbf{92.0\%} & 91.0\% & \textbf{98.7\%} & 100.0 / 58.3 / 66.7 / 76.9\% \\
+7. Full SGD/Adam & 97.01\% & 93.5\% & 91.1\% & 87.1\% & 92.8\% & 97.2\% & 100.0 / 75.0 / 75.0 / 84.6\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-% ==============================================================================
-\section{Honest Limitations, Trade-Offs, and Roadmap}
-\label{sec:limits}
+\section{Discussion: Certification, Limitations, and Physical AI Roadmap}
+Separating \emph{discovery} (Phase~1 interactive Human--LLM surgery) from \emph{deployment} (Phase~2 deterministic CWSR-QP) resolves the certification barrier for safety-critical vision under ISO~26262 and SOTIF (ISO~21448). Three limitations bound this study: (1)~\textbf{Geometric Rotation Drift in Slot~8:} clean MNIST dipped to $94.78\%$ ($-1.93\,\mathrm{pp}$) and Rot $\pm 45^\circ$ dropped to $71.1\%$ because Eq.~\eqref{eq:cwsr_qp} explicitly guarded OOD margins without a dedicated rotated-digit $\mathrm{sCVaR}$ constraint---a direct convex multi-domain extension; (2)~\textbf{Preprocessing \& Resolution Ceilings:} $280\to 44$ downsampling compresses strokes to $\sim 0.7\,\mathrm{px}$ sub-pixel traces; and (3)~\textbf{Single-Domain Scope:} Repair Set $R$ ($n=130$) is a controlled visual stress-test paving the way for multi-domain Physical AI perception hazards (glare, reflections, occlusion, and closed-loop autonomous driving in \emph{Unseen Roads}).
 
-\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{Geometric Rotation Trade-Off in Slot~8 CWSR-QP:} While Slot~8 preserved Blind OOD ($85.6\%$) and Noise OOD ($97.7\%$), clean MNIST dipped to $94.78\%$ ($-1.93\text{ pp}$) and Rot~$\pm 45^\circ$ dropped from $92.2\%$ to $71.1\%$. This occurred because $\Gamma_{\mathrm{OOD}}$ and $\mathrm{sCVaR}_\alpha$ explicitly protected OOD margins without imposing an equivalent convex constraint on large-angle affine rotations. Extending Eq.~\eqref{eq:cwsr_qp} to \emph{multi-domain} $\mathrm{sCVaR}$ constraints (simultaneously bounding OOD and affine-rotation tails) is an immediate, straightforward next step.
-  \item \textbf{Physical $44\times 44$ Resolution & Stride-2 Limits:} Downsampling $280\times 280$ strokes to $44\times 44$ reduces $3\text{--}4\text{ px}$ lines to $\sim 0.7\text{ px}$ sub-pixel traces, and integer \texttt{Math.round} COM centering before stride-2 \texttt{Conv1} introduces $\pm 1\text{ px}$ phase jitter.
-  \item \textbf{Scope & Broader Physical AI Trajectory:} Repair Set~$R$ ($n=130$) is a controlled single-domain stress-test proving the Discovery-to-Certification loop on convolutional vision. Ongoing UNSEEN ENGINE research extends this methodology to frontier VLM visual blind spots (reflections, glare, 3D spatial counting) and closed-loop autonomous driving OOD leaderboards (\texttt{Unseen Roads}).
-\end{itemize}
-
-% ==============================================================================
-\section{Reproducibility & Cryptographic Artifact Registry}
-\label{sec:repro}
-
-All eight checkpoints, datasets, scripts (\texttt{train\_v3/}, \texttt{experiment\_v3/run\_slot8\_cwsr\_qp.ts}), and the live zero-API-key browser Float32 companion stand are archived in \texttt{weight-space-vision-lab} with $120/120$ ($100.00\%$) Python-vs-TypeScript argmax parity ($\max|\Delta\mathrm{logit}| \le 10^{-4}$). Table~\ref{tab:sha} records all eight SHA-256 digests.
-
-\begin{table}[h!]
-\centering
-\caption{Cryptographic SHA-256 registry of all eight verified checkpoints (Slots~1--7 frozen in \texttt{public/weights/}; Slot~8 in \texttt{experiment\_v3/}).}
-\label{tab:sha}
-\footnotesize
-\begin{tabular}{@{}rllr@{}}
-\toprule
-\textbf{Slot} & \textbf{Checkpoint File} & \textbf{SHA-256 Digest (prefix $\cdots$ suffix)} & \textbf{Size (B)} \\
-\midrule
-1 & \texttt{public/weights/v3\_reference\_cnn.json} & \texttt{29ea83ccbd7f0f46820b...46f4ab1d9fc2a} & $415{,}028$ \\
-2 & \texttt{public/weights/v3\_r\_llm\_direct.json} & \texttt{bad3dec865599a7013ff...783252e4b2772} & $415{,}027$ \\
-3 & \texttt{public/weights/v3\_r\_llm\_interactive.json} & \texttt{2ebf11aec2db949aae3f...668b7290beb7} & $415{,}027$ \\
-4 & \texttt{public/weights/v3\_r\_llm\_interactive\_plus.json} & \texttt{f79baf98ba323aa588a2...8543f1fbe9f3f} & $415{,}027$ \\
-5 & \texttt{public/weights/v3\_r\_cwsr.json} & \texttt{d3fe4d82725fa0957962...e38bff111b33c} & $415{,}027$ \\
-6 & \texttt{public/weights/v3\_r\_growth.json} & \texttt{e90f4f2cee58bdacb557...940401d84976f} & $481{,}593$ \\
-7 & \texttt{public/weights/v3\_r\_sgd.json} & \texttt{e76ad2ffff10246fc032...9b435b55668b6} & $415{,}027$ \\
-8 & \texttt{experiment\_v3/v3\_r\_cwsr\_qp.json} & \texttt{a47abf115aaf...} \emph{(deterministic CWSR-QP)} & $415{,}027$ \\
-\bottomrule
-\end{tabular}
-\end{table}
+\section{Reproducibility and Cryptographic SHA-256 Registry}
+All eight checkpoints, MNIST archives, \texttt{data/repair\_set\_R.json}, scripts (\texttt{train\_v3/}, \texttt{experiment\_v3/run\_slot8\_cwsr\_qp.ts}), and the standalone Float32 browser stand (\url{https://digits.unseenengine.tech}) are archived at \url{https://github.com/engineunseen/digits-weight-space-lab}. Cross-runtime verification (\texttt{python3 tests/parity\_test.py}) confirms $120/120$ ($100.00\%$) exact argmax parity ($\max|\Delta\mathrm{logit}|\le 10^{-4}$). All SHA-256 digests are sealed in \texttt{public/manifest.json} and \texttt{experiment\_v3/slot8\_cwsr\_qp\_results.json}.
 
 \bibliographystyle{plain}
 \bibliography{references}
-
 \end{document}
