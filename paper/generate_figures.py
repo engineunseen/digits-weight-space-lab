@@ -51,20 +51,20 @@ mpl.rcParams.update(
 
 RESULTS = json.loads((REPO_ROOT / "results.json").read_text(encoding="utf-8"))
 MODELS = dict(RESULTS["repairRChallenge"]["models"])
-SLOT8 = json.loads((REPO_ROOT / "experiment_v3/slot8_cwsr_qp_results.json").read_text(encoding="utf-8"))
+SLOT8 = json.loads((REPO_ROOT / "experiment_v3/slot8b_multidomain_cwsr_qp_results.json").read_text(encoding="utf-8"))
 MODELS["exp_cwsr_qp"] = SLOT8
 PREVIEW = json.loads((REPO_ROOT / "src/data/paper_rtest_preview.json").read_text(encoding="utf-8"))
 
-# Chronological 8-slot order (grouping Stage A 0-SGD including Slot 8 CWSR-QP, then Stage B)
+# Strict 1..8 numerical order matching the live stand (Slots 1-7) followed by Distilled Slot 8 (CWSR-QP)
 ORDER = [
     ("baseline", "1. Base", "#475569"),
     ("exp_llm_direct", "2. H2", "#d97706"),
     ("exp_llm_interactive", "3. Int1", "#ea580c"),
     ("exp_llm_interactive_plus", "4. Int4+", "#0284c7"),
     ("exp_cwsr", "5. CWSR", "#6d28d9"),
-    ("exp_cwsr_qp", "8. CWSR-QP", "#F0402A"),
     ("exp_growth", "6. +16", "#059669"),
     ("exp_sgd", "7. SGD", "#05080f"),
+    ("exp_cwsr_qp", "8. CWSR-QP", "#F0402A"),
 ]
 
 
@@ -74,22 +74,24 @@ def hex64_to_array(hex64: str) -> np.ndarray:
 
 
 def make_fig1_rtest_grid() -> None:
-    """Figure 1 (Swiss Editorial Style): 3x4 grid of 12 diverse held-out R_test samples incl. Slot 8 QP8."""
+    """Figure 2 (Swiss Editorial Style): 3x4 grid of 12 diverse held-out R_test samples (3 per block b1-b4)."""
     all48 = json.loads((REPO_ROOT / "paper/all_48_rtest.json").read_text(encoding="utf-8"))
     by_idx = {it["idx"]: it for it in all48}
-    selected_ids = [9, 10, 11, 12, 14, 16, 17, 28, 29, 32, 43, 45]
+    selected_ids = [1, 7, 11, 16, 19, 20, 24, 28, 30, 36, 41, 43]
     items = [by_idx[i] for i in selected_ids]
 
     fig = plt.figure(figsize=(11.4, 8.2), facecolor="#ffffff")
     gs = fig.add_gridspec(3, 4, wspace=0.14, hspace=0.20, left=0.015, right=0.985, top=0.895, bottom=0.02)
 
     tracked = [
-        ("base", "BASE"),
-        ("int4", "INT4+"),
-        ("cwsr", "CWSR"),
-        ("qp8", "QP8"),
-        ("grow", "+16"),
-        ("sgd", "SGD"),
+        ("base", "1.BASE"),
+        ("h2", "2.H2"),
+        ("int1", "3.INT1"),
+        ("int4", "4.INT4+"),
+        ("cwsr", "5.CWSR"),
+        ("grow", "6.+16"),
+        ("sgd", "7.SGD"),
+        ("qp8", "8.QP8"),
     ]
 
     for idx, item in enumerate(items):
@@ -119,8 +121,8 @@ def make_fig1_rtest_grid() -> None:
             sp.set_edgecolor("#05080f")
             sp.set_linewidth(1.3)
 
-        y_top = 7.42
-        row_h = 1.18
+        y_top = 7.72
+        row_h = 0.96
         for m_i, (m_key, m_lbl) in enumerate(tracked):
             pred = item["preds"][m_key]
             ok = pred == true_lbl
@@ -128,28 +130,28 @@ def make_fig1_rtest_grid() -> None:
             yc = y_top - m_i * row_h
 
             if m_i > 0:
-                ax.plot([5.0, 9.6], [yc + row_h * 0.5, yc + row_h * 0.5], color="#e2e8f0", lw=0.7)
+                ax.plot([4.95, 9.65], [yc + row_h * 0.5, yc + row_h * 0.5], color="#e2e8f0", lw=0.6)
 
             bar_col = "#059669" if ok else "#F0402A"
-            ax.add_patch(mpatches.Rectangle((5.02, yc - 0.38), 0.28, 0.76, linewidth=0, facecolor=bar_col))
+            ax.add_patch(mpatches.Rectangle((4.95, yc - 0.30), 0.26, 0.60, linewidth=0, facecolor=bar_col))
             lbl_col = "#F0402A" if m_key == "qp8" else "#05080f"
-            ax.text(5.48, yc, m_lbl, ha="left", va="center", fontsize=8.2, fontweight="bold", family="monospace", color=lbl_col)
-            ax.text(9.52, yc, p_str, ha="right", va="center", fontsize=9.1, fontweight="bold", family="monospace", color=bar_col)
+            ax.text(5.36, yc, m_lbl, ha="left", va="center", fontsize=7.4, fontweight="bold", family="monospace", color=lbl_col)
+            ax.text(9.58, yc, p_str, ha="right", va="center", fontsize=8.1, fontweight="bold", family="monospace", color=bar_col)
 
-    fig.text(0.015, 0.962, "FIG. 01", fontsize=10.5, fontweight="bold", family="monospace", color="#F0402A")
+    fig.text(0.015, 0.962, "FIG. 02", fontsize=10.5, fontweight="bold", family="monospace", color="#F0402A")
     fig.text(
         0.095,
         0.962,
-        "TWELVE DIVERSE HELD-OUT R_test SAMPLES (b1–b4, DIGITS 1–9 + OOD) & 6-MODEL CONTRAST INCL. SLOT 8 QP8",
-        fontsize=10.3,
+        "TWELVE DIVERSE HELD-OUT R_test SAMPLES (b1–b4, DIGITS 0–9 + OOD) · ALL 8 MODELS IN STRICT 1–8 ORDER",
+        fontsize=10.1,
         fontweight="bold",
         color="#05080f",
     )
     fig.text(
         0.015,
         0.928,
-        "Green bar = exact match; Red bar = error. Note #14 (b2-1-3) and #45 (b4-8-3) where deterministic Slot 8 (QP8) succeeds where Slot 4+ fails, and #43 (honest residual error).",
-        fontsize=8.3,
+        "Green = exact match; Red = error. Three samples per block (b1–b4), strict 1–8 order matching the live stand (1–7) + distilled Slot 8 (8.QP8). Note #20 (only 0-SGD win: 8.QP8) and #24 (OOD kept vs 2.H2/7.SGD).",
+        fontsize=7.6,
         color="#334155",
     )
     for ext in ("pdf", "png"):
@@ -176,16 +178,16 @@ def make_fig2_pareto_ood() -> None:
 
     # Connect 0-SGD Interactive trajectory: Base(0) -> H2(1) -> Int1(2) -> Int4+(3)
     ax1.plot([xs[i] for i in (0, 1, 2, 3)], [ys[i] for i in (0, 1, 2, 3)], linestyle="--", color="#0284c7", linewidth=1.6, zorder=2, label="0-SGD Interactive Dialogue")
-    # Connect pure-math CWSR -> CWSR-QP jump: CWSR(4) -> CWSR-QP(5)
+    # Connect pure-math CWSR -> CWSR-QP jump: CWSR(4) -> CWSR-QP(7)
     ax1.annotate(
         "",
-        xy=(xs[5], ys[5] - 1.5),
+        xy=(xs[7], ys[7] - 1.5),
         xytext=(xs[4], ys[4] + 1.5),
         arrowprops=dict(arrowstyle="->", color="#F0402A", lw=2.0),
         zorder=3,
     )
-    # Connect Stage B ceilings: Int4+(3) -> +16(6) -> SGD(7)
-    ax1.plot([xs[i] for i in (3, 6, 7)], [ys[i] for i in (3, 6, 7)], linestyle=":", color="#05080f", linewidth=1.4, zorder=2, label="Stage B (+16 Growth / SGD)")
+    # Connect Stage B ceilings: Int4+(3) -> +16(5) -> SGD(6)
+    ax1.plot([xs[i] for i in (3, 5, 6)], [ys[i] for i in (3, 5, 6)], linestyle=":", color="#05080f", linewidth=1.4, zorder=2, label="Stage B (+16 Growth / SGD)")
 
     for i, (mid, lbl, col) in enumerate(ORDER):
         is_star = mid == "exp_cwsr_qp"
@@ -224,7 +226,7 @@ def make_fig2_pareto_ood() -> None:
         if mid == "exp_llm_interactive_plus":
             sub = "\n(117w, LLM)"
         elif mid == "exp_cwsr_qp":
-            sub = "\n(456w, 0 LLM)"
+            sub = "\n(453w, 0 LLM)"
         elif mid == "exp_cwsr":
             sub = "\n(52 ms)"
         elif mid == "exp_growth":
@@ -232,7 +234,7 @@ def make_fig2_pareto_ood() -> None:
         elif mid == "exp_sgd":
             sub = "\n(68,971w)"
         ax1.annotate(
-            f"{lbl}: {ys[i]:.1f}%{sub}",
+            f"{lbl}: {(ys[i] + 1e-9):.1f}%{sub}",
             xy=(xs[i], ys[i]),
             xytext=(dx, dy),
             textcoords="offset points",
@@ -315,7 +317,7 @@ def make_fig2_pareto_ood() -> None:
     ax2.set_title("(B) BLIND OOD SAFETY VS. REPAIR UTILITY", loc="left", pad=8)
     ax2.grid(True, linestyle="-", alpha=0.14, color="#05080f")
 
-    fig.text(0.065, 0.945, "FIG. 02", fontsize=10.5, fontweight="bold", family="monospace", color="#F0402A")
+    fig.text(0.065, 0.945, "FIG. 03", fontsize=10.5, fontweight="bold", family="monospace", color="#F0402A")
     fig.text(
         0.145,
         0.945,
@@ -327,7 +329,7 @@ def make_fig2_pareto_ood() -> None:
     fig.text(
         0.065,
         0.895,
-        "Deterministic Slot 8 (CWSR-QP, red star) matches Human+LLM Slot 4+ (68.8%) while retaining 85.6% Blind OOD (+19.8 pp over Slot 4+, +4.0 pp over Full SGD).",
+        "Deterministic Slot 8 (CWSR-QP, red star) matches Human–LLM Slot 4+ (68.8%, +28/−0) while retaining 85.7% Blind OOD (+19.9 pp over Slot 4+, +4.1 pp over Full SGD).",
         fontsize=8.5,
         color="#334155",
     )
@@ -354,10 +356,12 @@ def make_fig3_blocks_decomposition() -> None:
         vals = [MODELS[mid]["rTest"]["perBlock"][bkey]["accuracy"] * 100.0 for mid, _, _ in ORDER]
         ax1.plot(x_pos, vals, marker=bmark, color=bcol, linewidth=2.0, markersize=5.8, markeredgecolor="#05080f", markeredgewidth=0.6, label=blbl, zorder=3)
 
-    # Stage A (0 SGD, Slots 1..5 + 8) vs Stage B (Grad, Slots 6..7) divider
-    ax1.axvline(5.5, color="#F0402A", linestyle="--", linewidth=1.4)
-    ax1.text(5.32, 105.5, "← STAGE A (0 SGD, INCL. SLOT 8)", ha="right", va="top", fontsize=7.6, fontweight="bold", family="monospace", color="#05080f")
-    ax1.text(5.68, 105.5, "STAGE B →", ha="left", va="top", fontsize=7.6, fontweight="bold", family="monospace", color="#F0402A")
+    # Strict 1..8 dividers: Live Stand 1..5 (0-SGD) | 6..7 (Stage B Grad) | 8 (Distilled 0-SGD CWSR-QP)
+    ax1.axvline(4.5, color="#475569", linestyle="--", linewidth=1.1)
+    ax1.axvline(6.5, color="#F0402A", linestyle="--", linewidth=1.4)
+    ax1.text(2.0, 106.0, "STAGE A: 0-SGD (1–5)", ha="center", va="top", fontsize=7.3, fontweight="bold", family="monospace", color="#05080f")
+    ax1.text(5.5, 106.0, "STAGE B", ha="center", va="top", fontsize=7.3, fontweight="bold", family="monospace", color="#475569")
+    ax1.text(7.0, 106.0, "DISTILLED", ha="center", va="top", fontsize=7.0, fontweight="bold", family="monospace", color="#F0402A")
 
     ax1.set_xticks(x_pos)
     ax1.set_xticklabels(short_ticks, rotation=20, ha="right", fontweight="bold")
@@ -411,7 +415,7 @@ def make_fig3_blocks_decomposition() -> None:
     ax2.set_title("(B) EXACT FAILURE-GAP DECOMPOSITION", loc="left", pad=8)
     ax2.grid(True, axis="y", linestyle="-", alpha=0.14, color="#05080f")
 
-    fig.text(0.065, 0.945, "FIG. 03", fontsize=10.5, fontweight="bold", family="monospace", color="#F0402A")
+    fig.text(0.065, 0.945, "FIG. 05", fontsize=10.5, fontweight="bold", family="monospace", color="#F0402A")
     fig.text(
         0.145,
         0.945,

@@ -313,13 +313,13 @@ export const AboutTab: React.FC<AboutTabProps> = ({
         </div>
       </section>
 
-      {/* Author & Ecosystem Colophon (Unified across unseenengine.tech, cwsr.unseenengine.tech, atdigit.tech) */}
+      {/* Author & Ecosystem Colophon (Unified across unseenengine.tech, cwsr.unseenengine.tech, digits.unseenengine.tech) */}
       <footer className="border-t-2 border-zinc-900 dark:border-zinc-500 pt-4 pb-2 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono-tabular text-zinc-600 dark:text-zinc-400">
         <div>
           <span className="font-semibold text-zinc-900 dark:text-zinc-200">
             Andrew Turtsevych (Andrii G. Turtsevych)
           </span>{' '}
-          · Independent Researcher (UNSEEN ENGINE · NVIDIA Inception Startup / ATDIGIT Research Lab) · ORCID:{' '}
+          · Independent Researcher (UNSEEN ENGINE · ATDIGIT Research Lab) · ORCID:{' '}
           <a
             href="https://orcid.org/0009-0006-3537-2332"
             target="_blank"

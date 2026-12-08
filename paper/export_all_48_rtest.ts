@@ -1,7 +1,8 @@
 /** Export all 48 held-out R_test samples with exact predictions across key slots including Slot 8 (CWSR-QP). */
 import fs from 'node:fs';
 import path from 'node:path';
-import { CNN_OOD_CLASS, CnnWeightsPayload, decodeCnnWeightsPayload, runCnnInference } from '../src/lib/cnn64.ts';
+import { CNN_OOD_CLASS, decodeCnnWeightsPayload, runCnnInference } from '../src/lib/cnn64.ts';
+import type { CnnWeightsPayload } from '../src/lib/cnn64.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const rawR = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/repair_set_R.json'), 'utf-8'));
@@ -43,11 +44,12 @@ for (let i = 0; i < chron.length; i++) {
 const modelFiles: Array<[string, string]> = [
   ['base', 'public/weights/v3_reference_cnn.json'],
   ['h2', 'public/weights/v3_r_llm_direct.json'],
+  ['int1', 'public/weights/v3_r_llm_interactive.json'],
   ['int4', 'public/weights/v3_r_llm_interactive_plus.json'],
   ['cwsr', 'public/weights/v3_r_cwsr.json'],
-  ['qp8', 'experiment_v3/v3_r_cwsr_qp.json'],
   ['grow', 'public/weights/v3_r_growth.json'],
   ['sgd', 'public/weights/v3_r_sgd.json'],
+  ['qp8', 'experiment_v3/v3_r_cwsr_qp_md.json'],
 ];
 
 const decoded = modelFiles.map(([k, rel]) => [

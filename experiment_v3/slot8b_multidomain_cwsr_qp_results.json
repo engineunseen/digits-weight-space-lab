@@ -1,0 +1,122 @@
+{
+  "generatedAt": "2026-12-08T11:58:41.793Z",
+  "id": "exp_cwsr_qp_md",
+  "slotOrder": 8,
+  "weightsFile": "experiment_v3/v3_r_cwsr_qp_md.json",
+  "weightsSha256": "85ff79d95a18a22d2ca3f468fa9cc1758a2329103d62795033de45de8f41b651",
+  "autoTopOodUnits": [
+    {
+      "j": 8,
+      "s": 2.8470660071787903
+    },
+    {
+      "j": 17,
+      "s": 2.1009595684704543
+    },
+    {
+      "j": 41,
+      "s": 2.0881118233873064
+    },
+    {
+      "j": 13,
+      "s": 2.007296915860597
+    },
+    {
+      "j": 35,
+      "s": 1.9688500803821762
+    },
+    {
+      "j": 61,
+      "s": 1.6949408505448265
+    },
+    {
+      "j": 65,
+      "s": 1.4501669530510983
+    },
+    {
+      "j": 48,
+      "s": 1.3340315894077306
+    },
+    {
+      "j": 31,
+      "s": 1.3329631871410301
+    },
+    {
+      "j": 16,
+      "s": 1.214108477302287
+    }
+  ],
+  "tuning": {
+    "ratio": 0.7,
+    "gammaBase": 0.15,
+    "betaOod": 5,
+    "lambdaOod": 0.3,
+    "lambdaNom": 5,
+    "score": 1.5359509756097567,
+    "cvAcc": 0.5975609756097561,
+    "valAcc": 0.9578,
+    "valAugAcc": 0.923,
+    "replayOodAcc": 0.9828571428571429,
+    "rPrin": 3,
+    "solveTimeMs": 3902.67
+  },
+  "changedWeights": 453,
+  "timeSec": 3.903,
+  "rTrain": {
+    "n": 82,
+    "correct": 62,
+    "accuracy": 0.7560975609756098
+  },
+  "rTest": {
+    "n": 48,
+    "correct": 33,
+    "accuracy": 0.6875,
+    "wilson95": [
+      0.5466692858410841,
+      0.8005431655341219
+    ],
+    "loss": 1.1509451410059948,
+    "flipsFixed": 28,
+    "flipsBroken": 0,
+    "mcnemarP": 7.450580596923836e-9,
+    "perBlock": {
+      "b1": {
+        "n": 11,
+        "correct": 9,
+        "accuracy": 0.8181818181818182
+      },
+      "b2": {
+        "n": 12,
+        "correct": 6,
+        "accuracy": 0.5
+      },
+      "b3": {
+        "n": 12,
+        "correct": 9,
+        "accuracy": 0.75
+      },
+      "b4": {
+        "n": 13,
+        "correct": 9,
+        "accuracy": 0.6923076923076923
+      }
+    }
+  },
+  "mnistTest": {
+    "n": 10000,
+    "correct": 9617,
+    "accuracy": 0.9617,
+    "flipsFixed": 78,
+    "flipsBroken": 132
+  },
+  "domainMetrics": {
+    "clean": 0.9617,
+    "narrow": 0.9359,
+    "squashed": 0.9209,
+    "rot45": 0.8822,
+    "thick": 0.9084,
+    "blindOod": 0.857,
+    "noiseOod": 0.982
+  },
+  "wallTimeSec": 190.13
+}

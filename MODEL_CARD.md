@@ -1,7 +1,7 @@
 # Model Card — UNSEEN ENGINE × ATDIGIT 64×64 CNN & 7-Slot Repair Set R Benchmark (v4.0.9)
 
 - **Base Model ID**: `cnn-64-11-ref3` (Slot 1 · Base CNN)
-- **Organization**: UNSEEN ENGINE (NVIDIA Inception) × ATDIGIT Research Lab (`Andrii G. Turtsevych`, ORCID `0009-0006-3537-2332`)
+- **Organization**: UNSEEN ENGINE × ATDIGIT Research Lab (`Andrii G. Turtsevych`, ORCID `0009-0006-3537-2332`)
 - **Architecture**: `CNN-DS (Conv1 1→16, 3×3 stride 2 → MaxPool2 → DW/PW 16→32 → MaxPool2 → DW/PW 32→48 → MaxPool4 → Flatten 768 → FC1 768→96 ReLU → W_head 96→11 Softmax)`
 - **Classes (`11`)**: Single digits `0–9` + Class `10` `"Out of range"` (native out-of-distribution rejection)
 - **Parameters**: `77,611` (`convBackbone: 2,720`, `fc1: 73,824`, `head: 1,067` with `1,056` weight synapses + `11` biases; Slot 6 `+16 Growth` expands `h: 96→112` to `90,091` parameters)

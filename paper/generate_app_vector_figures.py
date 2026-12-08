@@ -53,8 +53,8 @@ def build_fig4_domain_histogram() -> None:
     fig.text(0.105, 0.935, "MULTI-DOMAIN BASELINE HARDENING & 8-SLOT BENCHMARK PROGRESSION HISTOGRAM",
              fontsize=11, fontweight="bold", color=INK)
     fig.text(0.035, 0.885,
-             "Extracted directly from results.json & slot8_cwsr_qp_results.json (4×10k geometric domains, n=48 R_test, n=10k MNIST, n=1k Blind OOD).",
-             fontsize=8.3, color=SLATE)
+             "Evaluated from verified benchmark logs (results.json & slot8b_multidomain_cwsr_qp_results.json: 4×10k geometric domains, n=48 R_test, n=10k MNIST, n=1k Blind OOD).",
+             fontsize=8.1, color=SLATE)
 
     # --- Panel A: Naive Control (v2) vs Base CNN (v3) ---
     ax1 = fig.add_subplot(gs[0, 0])
@@ -84,12 +84,12 @@ def build_fig4_domain_histogram() -> None:
     ax1.spines["right"].set_visible(False)
     ax1.legend(loc="upper center", bbox_to_anchor=(0.48, -0.18), ncol=2, fontsize=7.2, frameon=True, facecolor="#f8fafc", edgecolor=INK)
 
-    # --- Panel B: 8-Slot Progression Histogram ---
+    # --- Panel B: 8-Slot Progression Histogram (STRICT 1..8 ORDER matching Live Stand 1..7 + Distilled Slot 8) ---
     ax2 = fig.add_subplot(gs[0, 1])
-    labels = ["1. Base", "2. H2", "3. Int1", "4. Int4+", "5. CWSR", "8. QP*", "6. +16", "7. SGD"]
-    r_test = [10.4, 56.3, 60.4, 68.8, 50.0, 68.8, 75.0, 83.3]
-    mnist  = [96.7, 97.4, 96.3, 96.3, 95.9, 94.8, 96.9, 97.0]
-    ood    = [88.8, 52.9, 57.7, 65.8, 85.7, 85.6, 87.2, 81.6]
+    labels = ["1. Base", "2. H2", "3. Int1", "4. Int4+", "5. CWSR", "6. +16", "7. SGD", "8. QP*"]
+    r_test = [10.4, 56.3, 60.4, 68.8, 50.0, 75.0, 83.3, 68.8]
+    mnist  = [96.7, 97.4, 96.3, 96.3, 95.9, 96.9, 97.0, 96.2]
+    ood    = [88.8, 52.9, 57.7, 65.8, 85.7, 87.2, 81.6, 85.7]
 
     x = np.arange(len(labels))
     w = 0.26
@@ -97,15 +97,17 @@ def build_fig4_domain_histogram() -> None:
     b2 = ax2.bar(x,     mnist,  width=w, color="#38bdf8", edgecolor=INK, linewidth=0.7, label="MNIST 10k")
     b3 = ax2.bar(x + w, ood,    width=w, color="#a78bfa", edgecolor=INK, linewidth=0.7, label="Blind OOD (n=1k)")
 
-    # Highlight Slot 8 (index 5) with subtle red background band
-    ax2.axvspan(4.52, 5.48, color="#fef2f2", zorder=0)
-    ax2.axvline(5.52, color=INK, linestyle="--", linewidth=0.9, alpha=0.6)
-    ax2.text(2.45, 108.5, "← STAGE A: ZERO-SGD (INCL. SLOT 8 CWSR-QP) →", ha="center", fontsize=7.3, fontweight="bold", color=RED, family="monospace")
-    ax2.text(6.50, 108.5, "STAGE B →", ha="center", fontsize=7.3, fontweight="bold", color=SLATE, family="monospace")
+    # Highlight Slot 8 (index 7) with subtle red background band and dividers matching 1..7 live stand
+    ax2.axvspan(6.52, 7.48, color="#fef2f2", zorder=0)
+    ax2.axvline(4.50, color=SLATE, linestyle=":", linewidth=0.9, alpha=0.8)
+    ax2.axvline(6.50, color=RED, linestyle="--", linewidth=1.1, alpha=0.85)
+    ax2.text(2.00, 108.5, "STAGE A: 0-SGD (1–5)", ha="center", fontsize=7.1, fontweight="bold", color=INK, family="monospace")
+    ax2.text(5.50, 108.5, "STAGE B (6–7)", ha="center", fontsize=7.1, fontweight="bold", color=SLATE, family="monospace")
+    ax2.text(7.00, 108.5, "0-SGD", ha="center", fontsize=7.1, fontweight="bold", color=RED, family="monospace")
 
     for i in range(len(labels)):
         ax2.text(x[i] - w, r_test[i] + 1.4, f"{r_test[i]:.1f}", ha="center", va="bottom", fontsize=6.4, fontweight="bold",
-                 color=RED if i == 5 else INK, family="monospace", rotation=90)
+                 color=RED if i == 7 else INK, family="monospace", rotation=90)
         ax2.text(x[i] + w, ood[i] + 1.4, f"{ood[i]:.1f}", ha="center", va="bottom", fontsize=6.3, color=SLATE, family="monospace", rotation=90)
 
     ax2.set_xticks(x)
@@ -129,7 +131,7 @@ def build_fig4_domain_histogram() -> None:
 def build_fig5_mechanistic_weights() -> None:
     base = json.loads((REPO_ROOT / "public/weights/v3_reference_cnn.json").read_text(encoding="utf-8"))
     int4 = json.loads((REPO_ROOT / "public/weights/v3_r_llm_interactive_plus.json").read_text(encoding="utf-8"))
-    qp8  = json.loads((REPO_ROOT / "experiment_v3/v3_r_cwsr_qp.json").read_text(encoding="utf-8"))
+    qp8  = json.loads((REPO_ROOT / "experiment_v3/v3_r_cwsr_qp_md.json").read_text(encoding="utf-8"))
 
     conv1W = decode_layer(base, "conv1W")  # (16, 1, 3, 3)
     conv1b = decode_layer(base, "conv1b")  # (16,)
@@ -141,11 +143,11 @@ def build_fig5_mechanistic_weights() -> None:
     dW8 = w8 - w0
 
     fig = plt.figure(figsize=(11.6, 4.9), dpi=300, facecolor="#ffffff")
-    fig.text(0.045, 0.942, "FIG. 05", fontsize=11.5, fontweight="bold", color=RED, family="monospace")
+    fig.text(0.045, 0.942, "FIG. 06", fontsize=11.5, fontweight="bold", color=RED, family="monospace")
     fig.text(0.115, 0.942, "MECHANISTIC WEIGHT INSPECTION: FROZEN CONV1 FILTERS & ΔW_head SYNAPSE SURGERY MAPS",
              fontsize=10.8, fontweight="bold", color=INK)
     fig.text(0.045, 0.895,
-             "Decoded directly from frozen Float32 checkpoints (v3_reference_cnn.json, v3_r_llm_interactive_plus.json, v3_r_cwsr_qp.json). Red ticks mark top OOD-selective neurons.",
+             "Decoded directly from frozen Float32 checkpoints (v3_reference_cnn.json, v3_r_llm_interactive_plus.json, v3_r_cwsr_qp_md.json). Red ticks mark top OOD-selective neurons.",
              fontsize=8.1, color=SLATE)
 
     # Left: 4x4 grid of 16 Conv1 3x3 kernels
@@ -170,7 +172,7 @@ def build_fig5_mechanistic_weights() -> None:
 
     for idx, (mat, title, nnz) in enumerate([
         (dW4, "(B) SLOT 4+ INTERACTIVE LLM · ΔW_head (117w · 68.8% R_test · 65.8% OOD)", int(np.sum(np.abs(dW4) > 1e-6))),
-        (dW8, "(C) SLOT 8 ASYMMETRIC CWSR-QP · ΔW_head (456w · 68.8% R_test · 85.6% OOD)", int(np.sum(np.abs(dW8) > 1e-6))),
+        (dW8, "(C) SLOT 8 ASYMMETRIC CWSR-QP · ΔW_head (453w · 68.8% R_test · 85.7% OOD · 88.2% Rot ±45°)", int(np.sum(np.abs(dW8) > 1e-6))),
     ]):
         ax = fig.add_subplot(gs_right[idx, 0])
         im = ax.imshow(mat, cmap="RdBu_r", vmin=-vmax_w, vmax=vmax_w, aspect="auto", interpolation="nearest")

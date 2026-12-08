@@ -164,7 +164,7 @@ export const PaperTab: React.FC<PaperTabProps> = ({ t, locale, manifest }) => {
       return `Ты — старший научный соавтор и рецензент ML/Vision-публикаций (уровень TMLR, NeurIPS/ICLR Workshops, IEEE TNNLS, Zenodo/arXiv). Помоги превратить рабочий препринт нашего открытого GitHub-стенда UNSEEN ENGINE × ATDIGIT (версия ${t.appVersion}) в публикацию академического уровня.
 
 КОНТЕКСТ, РЕПОЗИТОРИЙ И АВТОРСКАЯ ЛИНИЯ:
-- Автор: Andrew Turtsevych (Andrii G. Turtsevych, ORCID: 0009-0006-3537-2332), UNSEEN ENGINE (NVIDIA Inception) × ATDIGIT Research Lab (30k AI community).
+- Автор: Andrew Turtsevych (Andrii G. Turtsevych, ORCID: 0009-0006-3537-2332), UNSEEN ENGINE × ATDIGIT Research Lab.
 - Материалы репозитория для проверки: REPRODUCE.md, MODEL_CARD.md, public/manifest.json (7 SHA-256), results.json, data/repair_set_R.json (n=130) и код расчётов в train_v3/ и experiment_v3/.
 - Продолжаем две линии: (1) прямая безградиентная правка весов [Takehi et al., MIT CSAIL, Nov 2026]; (2) аналитическая проекция CWSR в нуль-пространство ковариации [Turtsevych, 2026] и физико-математический аппарат локализации микродефектов обратной решётки [Barabash, Sidorenko, Turtsevich, 1995/1997].
 - Главное отличие от [Takehi et al., 2026]: перенос с игрушечных 2-слойных MLP на практическую 77 611-параметрическую 64×64 Depthwise-Separable Vision CNN с нативным 11-классовым OOD-детектором (Класс 10), демонстрацией жёсткой «слепой зоны» зрения (96,71% MNIST → 10,4% на пунктирных почтовых рамках), четырьмя барьерами anti-leakage и честным сравнением с CWSR, ростом +16 и SGD.
@@ -189,7 +189,7 @@ export const PaperTab: React.FC<PaperTabProps> = ({ t, locale, manifest }) => {
     return `You are a senior ML/Vision academic co-author and peer reviewer (TMLR, NeurIPS/ICLR Workshops, IEEE TNNLS, Zenodo/arXiv). Help polish our UNSEEN ENGINE × ATDIGIT Research Lab working manuscript from our open GitHub stand (${t.appVersion}) into an archival paper.
 
 RESEARCH LINEAGE, REPOSITORY & NOVELTY:
-- Author: Andrew Turtsevych (Andrii G. Turtsevych, ORCID: 0009-0006-3537-2332), UNSEEN ENGINE (NVIDIA Inception) × ATDIGIT Research Lab.
+- Author: Andrew Turtsevych (Andrii G. Turtsevych, ORCID: 0009-0006-3537-2332), UNSEEN ENGINE × ATDIGIT Research Lab.
 - Repository artifacts to audit: REPRODUCE.md, MODEL_CARD.md, public/manifest.json (7 SHA-256), results.json, data/repair_set_R.json (n=130), and scripts in train_v3/ and experiment_v3/.
 - Continues (1) zero-SGD weight-space programming [Takehi et al., MIT CSAIL, Nov 2026], (2) closed-form CWSR null-space projection [Turtsevych, 2026], and (3) condensed-matter reciprocal-lattice defect localization [Barabash, Sidorenko, Turtsevich, 1995/1997].
 - Novelty over Takehi et al.: scales from toy 2-layer MLPs to a 77,611-parameter 64×64 Depthwise-Separable Vision CNN with native Class-10 OOD detection, exposes sharp vision blind spots (96.71% MNIST → 10.4% under postal-grid interference), enforces four anti-leakage barriers, and benchmarks against closed-form CWSR, +16 Growth, and Full SGD.
@@ -267,8 +267,8 @@ DELIVERABLES NEEDED FROM YOU:
 
 \\author{
   \\textbf{Andrew Turtsevych (Andrii G. Turtsevych)}\\\\
-  Founder \\& CEO, UNSEEN ENGINE (NVIDIA Inception Program Member) $\\cdot$ ATDIGIT Research Lab\\\\
-  ORCID: \\href{https://orcid.org/0009-0006-3537-2332}{0009-0006-3537-2332} $\\cdot$ \\href{https://unseenengine.tech/}{unseenengine.tech} $\\cdot$ \\href{https://cwsr.unseenengine.tech/}{cwsr.unseenengine.tech} $\\cdot$ \\href{https://atdigit.tech/}{atdigit.tech}\\\\
+  Founder \\& CEO, UNSEEN ENGINE $\\cdot$ ATDIGIT Research Lab\\\\
+  ORCID: \\href{https://orcid.org/0009-0006-3537-2332}{0009-0006-3537-2332} $\\cdot$ \\href{https://unseenengine.tech/}{unseenengine.tech} $\\cdot$ \\href{https://cwsr.unseenengine.tech/}{cwsr.unseenengine.tech} $\\cdot$ \\href{https://digits.unseenengine.tech/}{digits.unseenengine.tech}\\\\
   \\texttt{andrew@unseenengine.tech} $\\cdot$ \\texttt{turtsevych@gmail.com}
 }
 
@@ -373,7 +373,7 @@ where diagonal preservation matrix $\\Gamma_{\\text{OOD}}$ penalizes perturbatio
     return `# ${isRu ? 'Безградиентный ремонт пространства весов в свёрточном зрении: Интерактивная хирургия синапсов человек+LLM, замкнутая CWSR, структурный рост и полное дообучение SGD' : 'Zero-Gradient Weight-Space Repair in Convolutional Vision: Interactive Human–LLM Synapse Surgery, Closed-Form CWSR, Structural Growth, and Full SGD'}
 
 **Author:** Andrew Turtsevych (Andrii G. Turtsevych) · ORCID: 0009-0006-3537-2332  
-**Affiliation:** UNSEEN ENGINE (NVIDIA Inception) × ATDIGIT Research Lab (\`unseenengine.tech\` · \`cwsr.unseenengine.tech\` · \`atdigit.tech\`)  
+**Affiliation:** UNSEEN ENGINE × ATDIGIT Research Lab (\`unseenengine.tech\` · \`cwsr.unseenengine.tech\` · \`digits.unseenengine.tech\`)  
 **Status:** Working Manuscript (${t.appVersion})  
 **Dual Leaders:** Weight-Space Leader (0 SGD) = Slot 4 (${inter2M ? (inter2M.rTest.accuracy * 100).toFixed(1) : '68.8'}%, ${inter2M?.changedWeights ?? 117} edits) · Overall Block Leader = Slot 7 (${sgdM ? (sgdM.rTest.accuracy * 100).toFixed(1) : '83.3'}%, ${sgdM?.changedWeights ?? 68971} edits)
 
@@ -425,7 +425,7 @@ See \`REPRODUCE.md\` and \`MODEL_CARD.md\` for full SHA-256 verification and Sta
       ? 'Безградієнтний ремонт простору ваг у згортковому зорі: Інтерактивна хірургія синапсів людина+LLM, замкнута CWSR, структурний ріст та повне донавчання SGD'
       : 'Zero-Gradient Weight-Space Repair in Convolutional Vision: Interactive Human–LLM Synapse Surgery, Closed-Form CWSR, Structural Growth, and Full SGD',
     authorLine:
-      'Andrew Turtsevych (Andrii G. Turtsevych) · Founder & CEO, UNSEEN ENGINE (NVIDIA Inception Program Member) · ATDIGIT Research Lab',
+      'Andrew Turtsevych (Andrii G. Turtsevych) · Founder & CEO, UNSEEN ENGINE · ATDIGIT Research Lab',
     dateLine: isRu
       ? 'Ноябрь 2026 · Рабочая редакция публикации (до внешней мульти-авторской валидации Этапа C)'
       : isUk
@@ -585,8 +585,8 @@ See \`REPRODUCE.md\` and \`MODEL_CARD.md\` for full SHA-256 verification and Sta
               cwsr.unseenengine.tech
             </a>
             <span>·</span>
-            <a href="https://atdigit.tech" target="_blank" rel="noopener noreferrer" className="underline hover:text-[#F0402A]">
-              atdigit.tech
+            <a href="https://digits.unseenengine.tech" target="_blank" rel="noopener noreferrer" className="underline hover:text-[#F0402A]">
+              digits.unseenengine.tech
             </a>
             <span>·</span>
             <span>andrew@unseenengine.tech</span>
