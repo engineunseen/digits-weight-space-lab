@@ -99,12 +99,21 @@ export const AboutTab: React.FC<AboutTabProps> = ({
             </div>
             <div className="flex flex-wrap gap-2 pt-2 border-t border-zinc-200 dark:border-zinc-700">
               <a
-                href="https://www.youtube.com/@ATDIGIT"
+                href="https://doi.org/10.5281/zenodo.24983008"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold border border-[#e8210e] text-[#e8210e] hover:bg-[#e8210e] hover:text-white transition-colors"
               >
-                <span>{t.about.youtubeLabel}</span>
+                <span>Zenodo Preprint (DOI)</span>
+                <ExternalLink className="w-3 h-3 shrink-0" />
+              </a>
+              <a
+                href="https://github.com/engineunseen/digits-weight-space-lab"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold border border-zinc-900 dark:border-zinc-300 text-zinc-900 dark:text-zinc-100 hover:bg-zinc-900 hover:text-white dark:hover:bg-zinc-100 dark:hover:text-zinc-950 transition-colors"
+              >
+                <span>GitHub · SHA-256 Code</span>
                 <ExternalLink className="w-3 h-3 shrink-0" />
               </a>
             </div>

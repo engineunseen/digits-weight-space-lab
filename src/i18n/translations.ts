@@ -401,7 +401,6 @@ export interface TranslationDict {
     modelsSubtitle: string;
     linksHeading: string;
     websiteLabel: string;
-    youtubeLabel: string;
   };
 }
 
@@ -870,7 +869,6 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
       modelsSubtitle: 'Both Stage A (Slots 1–5) & Stage B (6. +16 Growth, 7. SGD Fine-Tune) are complete & SHA-256 verified (7/7 live).',
       linksHeading: 'Ecosystem & Author Links',
       websiteLabel: 'Live Stand — digits.unseenengine.tech',
-      youtubeLabel: 'ATDIGIT Community (@ATDIGIT)',
     },
   },
   ru: {
@@ -1337,7 +1335,6 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
       modelsSubtitle: 'Этап A (Слоты 1–5) и Этап B (6. Рост +16, 7. Дообучение SGD) завершены и заверены SHA-256 (7/7 слотов).',
       linksHeading: 'Экосистема и ссылки автора',
       websiteLabel: 'Живой стенд — digits.unseenengine.tech',
-      youtubeLabel: 'YouTube-канал ATDIGIT',
     },
   },
   uk: {
@@ -1804,7 +1801,6 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
       modelsSubtitle: 'Етап A (Слоти 1–5) та Етап B (6. Ріст +16, 7. Донавчання SGD) завершено й зафіксовано за SHA-256 (7/7 слотів).',
       linksHeading: 'Екосистема та посилання автора',
       websiteLabel: 'Живий стенд — digits.unseenengine.tech',
-      youtubeLabel: 'YouTube-канал ATDIGIT',
     },
   },
 };

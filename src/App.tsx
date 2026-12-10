@@ -351,7 +351,7 @@ export default function App() {
             </div>
           ) : (
             <>
-              {activeTab === 'inspect' && (
+              <div className={activeTab === 'inspect' ? 'block' : 'hidden'}>
                 <InspectTab
                   t={t}
                   locale={locale}
@@ -380,7 +380,7 @@ export default function App() {
                     setSavedSamples([]);
                   }}
                 />
-              )}
+              </div>
               {activeTab === 'weights' && (
                 <WeightsTab
                   t={t}
